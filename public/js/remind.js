@@ -14,7 +14,7 @@ const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 
 /** Where notifications stand on this device: level on | ask | denied | install | frame | none. */
 export function notifyState() {
-  if (inClaude()) return { level: 'frame', why: '在 Claude 裡面開啟時，瀏覽器不允許網頁跳通知。請用下方的「行事曆提醒」，或把 App 安裝到主畫面。' };
+  if (inClaude()) return { level: 'frame', why: '在 Claude 裡面開啟時，瀏覽器不允許網頁跳通知。請用下方的「行事曆提醒」，或改用獨立 App 版（見下方「安裝到手機」）。' };
   if (!('Notification' in window)) {
     if (isIOS() && !standalone()) return { level: 'install', why: 'iPhone 只有「加入主畫面」後的 App 才能跳通知：Safari 分享鍵 → 加入主畫面，再從主畫面打開。' };
     return { level: 'none', why: '這個瀏覽器不支援通知，請改用行事曆提醒。' };

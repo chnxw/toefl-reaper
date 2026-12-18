@@ -183,7 +183,8 @@ function Install() {
   const [prompted, setPrompted] = useState(false);
   if (inClaude()) return html`<div class="card stack small">
     <p>你現在是在 Claude 裡使用。手機打開同一個連結就能學，進度會自動跟著帳號走。</p>
-    <p class="mute">想要「真的 App」：主畫面圖示、離線可用、手機跳通知，需要把它放到一個獨立網址（例如免費的 GitHub Pages），再從手機瀏覽器「加入主畫面」。</p>
+    <p><b>獨立 App 版</b>（主畫面圖示、離線可用、手機通知）：<a href="https://chnxw.github.io/toefl-reaper/" target="_blank" rel="noopener">chnxw.github.io/toefl-reaper</a></p>
+    <p class="mute">用手機瀏覽器打開它，再「加入主畫面」。兩邊的進度是分開的：要搬過去，先在這裡按上面的「複製備份碼」，再到獨立版的「設定 → 從備份還原」貼上。</p>
   </div>`;
   if (standalone()) return html`<div class="card small"><p>已經以 App 模式執行。</p></div>`;
   const bip = window.__installPrompt;
