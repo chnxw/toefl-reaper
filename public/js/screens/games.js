@@ -19,12 +19,24 @@ export const GAMES = [
   { id: 'survival', name: '死神模式', desc: '四種題型混在一起，一條命，越來越快。錯一題就結束。', icon: 'skull', c: 'var(--blood)', unit: '題', wide: true },
 ];
 
+const LV = ['B1 或以下', 'B2', 'C1', 'C2'];
+function lastLevel() {
+  try { const h = (JSON.parse(localStorage.getItem('reaper:level')) || [])[0]; if (h) return `上次 ${LV[h.lv]}${h.plus ? '+' : ''} · ${h.d.slice(5).replace('-', '/')}`; } catch { /* none */ }
+  const b = store.state().best.level;
+  return b ? `最佳 ${LV[b >> 1]}${b & 1 ? '+' : ''}` : '還沒測過';
+}
+
 export function GamesHub() {
   const S = store.state();
   const L = store.todayLog();
   return html`<main class="screen">
     <div class="topbar"><div class="title">小遊戲</div><span class="chip">今天 ${L.g || 0} 場</span></div>
     <p class="mute small" style="margin-bottom:14px">遊戲不會打亂複習排程；玩完可以把答錯的字排進新卡。</p>
+    <div class="games" style="margin-bottom:12px"><button class="gcard wide" style="--c:var(--g)" onClick=${() => go({ s: 'level' })}>
+      <div class="art"><${Icon} n="gauge"/></div>
+      <b>實力檢測 · CEFR</b><span>B2 → C1 → C2 三關，猜錯倒扣，一關沒過就停在那一級。約 10 分鐘。</span>
+      <div class="best">${lastLevel()}</div>
+    </button></div>
     <div class="games">${GAMES.map(g => html`<button class=${'gcard' + (g.wide ? ' wide' : '')} style=${`--c:${g.c}`} onClick=${() => go({ s: 'game', id: g.id })}>
       <div class="art"><${Icon} n=${g.icon}/></div>
       <b>${g.name}</b><span>${g.desc}</span>
@@ -103,7 +115,7 @@ function GameOver({ g, r }) {
 
 /* ---------------- question makers ---------------- */
 const clip = (s, n = 26) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
-const zhOf = x => clip(data.shortZh(x) || (typeof x.en === 'string' ? x.en : data.shortEn(x)));
+export const zhOf = x => clip(data.shortZh(x) || (typeof x.en === 'string' ? x.en : data.shortEn(x)));
 const LET = ['A', 'B', 'C', 'D', 'E'];
 
 async function wordQ(x, mode) {
@@ -124,7 +136,7 @@ async function phraseQ(x) {
   const opts = shuffle([x, ...ds]);
   return { id: 'p:' + x.p, kind: '片語意思', prompt: x.p, big: true, opts: opts.map(zhOf), a: opts.indexOf(x), say: x.p, back: { a: x.p, b: x.zh, say: x.p } };
 }
-function contentQ(it, c) {
+export function contentQ(it, c) {
   if (it.t === 'err') {
     const segs = it.s.filter(p => typeof p !== 'string').map(p => p.u);
     return { id: it.id, kind: '文法 · 哪一段有錯', err: it.s, opts: segs.map((s, i) => `${LET[i]}. ${s}`), a: it.a, fixedOrder: true,
@@ -142,7 +154,7 @@ async function questionFor(id) {
   return contentQ(x, await data.loadContent());
 }
 
-function Prompt({ q }) {
+export function Prompt({ q }) {
   if (q.err) {
     let u = -1;
     return html`<p class="errsent" style="font-size:18px">${q.err.map(p => typeof p === 'string' ? p : html`<span class="errseg">${p.u}<sup>${LET[++u]}</sup></span>`)}</p>`;

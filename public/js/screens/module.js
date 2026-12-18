@@ -8,7 +8,7 @@ import { Detail, Speaker, Loading } from './study.js';
 import { NEW, KILLED, REVIEW } from '../fsrs.js';
 import { sfx, buzz, speak } from '../lib.js';
 
-function useAsync(fn, deps = []) {
+export function useAsync(fn, deps = []) {
   const [v, setV] = useState(null);
   useEffect(() => { let a = true; fn().then(x => a && setV(x)); return () => { a = false; }; }, deps);
   return v;
@@ -41,7 +41,8 @@ export function ModuleHub({ mod }) {
       ${(mod === 'w' || mod === 'p') && html`<div class="row">
         <button class="btn grow" onClick=${() => go({ s: 'sift', mod })}><${Icon} n="scythe"/> 斬殺篩選</button>
         <button class="btn grow" onClick=${() => go({ s: 'browse', mod })}><${Icon} n="search"/> 查詢</button>
-      </div>`}
+      </div>
+      <button class="btn block" onClick=${() => go({ s: 'az', mod })}><${Icon} n="list"/> A–Z 總${M.name}表</button>`}
     </div>
     ${mod === 'w' && html`<${VocabDecks}/>`}
     ${mod === 'p' && html`<${PhraseInfo}/>`}
@@ -194,6 +195,31 @@ export function Sift({ mod }) {
   </main>`;
 }
 
+/* ---------------- shared: card status and the item sheet ---------------- */
+export function statusOf(id) {
+  const S = store.state(), a = S.cards[id];
+  if (!a || a[6] === NEW) return S.queued[id] ? 'queued' : 'new';
+  if (a[6] === KILLED) return 'killed';
+  if (a[6] === REVIEW) return a[0] >= 21 ? 'mature' : 'review';
+  return 'learn';
+}
+export const STATUS_ZH = { new: '', queued: '待學', learn: '學習中', review: '複習中', mature: '熟練', killed: '已斬' };
+
+export function ItemSheet({ id, x, onClose }) {
+  const st = statusOf(id);
+  const done = msg => { toast(msg); onClose(); };
+  return html`<${Sheet} onClose=${onClose}>
+    <${Detail} id=${id} x=${x}/>
+    ${STATUS_ZH[st] && html`<p class="small mute" style="margin-top:12px">目前狀態：${STATUS_ZH[st]}</p>`}
+    <div class="row wrap" style="margin-top:12px">
+      ${(st === 'new' || st === 'queued') && html`<button class="btn grow" onClick=${() => { store.queue(id); done('已排進新卡最前面'); }}>排進待學</button>`}
+      ${st === 'killed' ? html`<button class="btn grow" onClick=${() => { store.unkill(id); done('已復活，排進新卡最前面'); }}>復活</button>`
+        : html`<button class="btn grow" onClick=${() => { store.kill(id); done('已斬'); }}>斬掉</button>`}
+      ${store.hasCard(id) && st !== 'killed' && html`<button class="btn ghost grow" onClick=${() => { store.reset(id); done('已重置'); }}>重置進度</button>`}
+    </div>
+  </${Sheet}>`;
+}
+
 /* ---------------- browse / search ---------------- */
 export function Browse({ mod }) {
   const [q, setQ] = useState('');
@@ -219,22 +245,14 @@ export function Browse({ mod }) {
     return [...starts, ...has].slice(0, 60);
   }, [q, src]);
   const idOf = x => (mod === 'w' ? 'w:' + x.w : 'p:' + x.p);
-  const status = id => { const a = S.cards[id]; if (!a || a[6] === NEW) return S.queued[id] ? '待學' : ''; if (a[6] === KILLED) return '已斬'; if (a[6] === REVIEW) return a[0] >= 21 ? '熟練' : '複習中'; return '學習中'; };
   return html`<main class="screen" style=${`--c:${MOD_META[mod].c}`}>
     <${TopBar} title=${`查詢${MOD_META[mod].name}`} onBack=${back}/>
     <input type="search" placeholder=${mod === 'w' ? '輸入英文或中文…' : '輸入片語或中文…'} value=${q} onInput=${e => setQ(e.target.value)} aria-label="搜尋"/>
     ${!q && html`<p class="small mute" style="margin-top:10px">${res.length ? '你最常忘記的：' : '還沒有忘記過的卡。輸入關鍵字查詢。'}</p>`}
     ${!src && html`<p class="small mute">載入中…</p>`}
     <div class="searchres">${res.map(x => { const id = idOf(x); return html`<button class="wordrow" onClick=${() => setSel(x)}>
-      <b>${x[mod === 'w' ? 'w' : 'p']}</b><span class="small mute">${status(id)}</span>
+      <b>${x[mod === 'w' ? 'w' : 'p']}</b><span class="small mute">${STATUS_ZH[statusOf(id)]}</span>
       <p>${(x.zh || '').split('\n')[0] || x.en}</p></button>`; })}</div>
-    ${sel && html`<${Sheet} onClose=${() => setSel(null)}>
-      <${Detail} id=${idOf(sel)} x=${sel}/>
-      <div class="row wrap" style="margin-top:16px">
-        <button class="btn grow" onClick=${() => { store.queue(idOf(sel)); toast('已排進新卡最前面'); setSel(null); }}>排進待學</button>
-        <button class="btn grow" onClick=${() => { store.kill(idOf(sel)); toast('已斬'); setSel(null); }}>斬掉</button>
-        ${store.hasCard(idOf(sel)) && html`<button class="btn ghost grow" onClick=${() => { store.reset(idOf(sel)); toast('已重置'); setSel(null); }}>重置進度</button>`}
-      </div>
-    </${Sheet}>`}
+    ${sel && html`<${ItemSheet} id=${idOf(sel)} x=${sel} onClose=${() => setSel(null)}/>`}
   </main>`;
 }

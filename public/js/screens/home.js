@@ -25,6 +25,7 @@ function line(S, due, xpToday) {
   const goal = S.settings.goal, hour = new Date().getHours();
   const st = store.streak();
   if (xpToday >= goal) return { mood: 'happy', t: html`今天算你活下來了。<em>明天同一時間</em>，我還會在這裡。` };
+  if (store.examFrozen()) { const l = store.examLeft(); return { mood: l <= 1 ? 'happy' : 'idle', t: l === 0 ? html`今天就是考試。<em>去收割分數</em>，別回頭。` : html`考前 <em>D-${l}</em>。不加新卡了，把學過的磨到發亮。` }; }
   if (xpToday > 0) return { mood: 'idle', t: html`還差 <em>${goal - xpToday} XP</em>。C2 不是這樣拿的。` };
   if (st === 0 && Object.keys(S.log).length > 0) return { mood: 'angry', t: html`連勝<em>歸零</em>。死神對你很失望。` };
   if (hour >= 18) return { mood: 'angry', t: html`都幾點了？<em>${due} 張卡</em>快腐爛了。` };

@@ -1,9 +1,10 @@
 // Offline cache + background reminders for the installed app.
-const V = 'reaper-v1';
+const V = 'reaper-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest', 'vendor/preact-htm.js',
   'js/main.js', 'js/lib.js', 'js/fsrs.js', 'js/store.js', 'js/data.js', 'js/nav.js', 'js/ui.js', 'js/remind.js',
   'js/screens/home.js', 'js/screens/module.js', 'js/screens/study.js', 'js/screens/games.js', 'js/screens/stats.js', 'js/screens/settings.js',
+  'js/screens/wordlist.js', 'js/screens/level.js',
   'fonts/fraunces-latin-wght-normal.woff2', 'fonts/fraunces-latin-wght-italic.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/badge-96.png',
 ];

@@ -3,7 +3,8 @@ import { html, useState, useEffect, useRef } from '../../vendor/preact-htm.js';
 import * as store from '../store.js';
 import { back, nav } from '../nav.js';
 import { Icon, TopBar, MOD_META, toast } from '../ui.js';
-import { speak, canSpeak, dayKey } from '../lib.js';
+import { speak, canSpeak, dayKey, studyDay, addDays } from '../lib.js';
+import * as data from '../data.js';
 import * as remind from '../remind.js';
 
 const inClaude = () => !!window.claude || window.self !== window.top;
@@ -31,6 +32,63 @@ async function copy(text, okMsg) {
   try { await navigator.clipboard.writeText(text); toast(okMsg); return true; } catch { return false; }
 }
 
+/* ---------- exam pace: can the decks be covered before the exam? ---------- */
+const PACE = [['w', 'newW', 40], ['p', 'newP', 25], ['g', 'newG', 12], ['s', 'newS', 15]];
+function ExamPace() {
+  const S = store.state(), set = S.settings;
+  const left = store.examLeft();
+  const [fresh, setFresh] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const [w, p, c] = await Promise.all([data.loadWords(), data.loadPhrases(), data.loadContent()]);
+      const f = store.isFresh;
+      alive && setFresh({
+        w: w.list.filter(x => data.inDecks(x, set.decks) && f('w:' + x.w)).length,
+        p: p.list.filter(x => f('p:' + x.p)).length,
+        g: c.gItems.filter(x => f(x.id)).length,
+        s: c.sItems.filter(x => f(x.id)).length,
+      });
+    })().catch(() => alive && setFresh({}));
+    return () => { alive = false; };
+  }, [set.decks]);
+  if (left < 0) return html`<p class="small" style="color:var(--warn)">考試日已經過了。考完就按「清除日期」，排程會回到平常的節奏。</p>`;
+  if (!fresh) return html`<p class="small mute">計算考前步調中…</p>`;
+  if (fresh.w === undefined) return null;
+  const freeze = set.freeze !== false;
+  const days = Math.max(0, left - (freeze ? store.FINAL_WEEK : 0));
+  if (!days) return html`<p class="small" style="color:var(--warn)">考前最後 ${left} 天${freeze ? '：只複習，不加新卡。' : '。'}</p>`;
+  const rows = PACE.map(([m, k, cap]) => {
+    const n = fresh[m], cur = set[k];
+    const need = Math.ceil(n / days);
+    // Never suggest less than you already do; raise only up to a cap that reviews can still keep up with.
+    const sug = n === 0 || need <= cur ? cur : Math.max(cur, Math.min(cap, need));
+    const pct = v => (n ? Math.min(100, Math.round(v * days / n * 100)) : 100);
+    return { m, k, n, cur, sug, need, pct };
+  });
+  const totalNew = rows.reduce((a, r) => a + r.sug, 0);
+  const sugRev = Math.max(set.maxRev, Math.ceil(totalNew * 6 / 50) * 50);
+  const same = rows.every(r => r.sug === r.cur) && sugRev === set.maxRev;
+  const lastNew = addDays(studyDay(), days - 1);
+  return html`<div class="pace">
+    <p class="small"><b>還有 ${left} 天</b>${freeze ? `，其中 ${days} 天會加新卡（最後一天 ${lastNew.slice(5).replace('-', '/')}）` : ''}。照目前的每日新卡，考前能學到：</p>
+    <table><thead><tr><th></th><th>沒學過</th><th>現在</th><th>建議</th></tr></thead><tbody>
+      ${rows.map(r => html`<tr>
+        <td><b>${MOD_META[r.m].name}</b></td>
+        <td>${r.n.toLocaleString()}</td>
+        <td>${r.cur}/天<small class=${r.pct(r.cur) < 100 ? 'bad' : 'ok'}>${r.pct(r.cur)}%</small></td>
+        <td class=${r.sug !== r.cur ? 'up' : ''}>${r.sug}/天<small class=${r.pct(r.sug) < 100 ? 'bad' : 'ok'}>${r.pct(r.sug)}%</small></td>
+      </tr>`)}
+    </tbody></table>
+    ${rows[0].need > rows[0].sug && html`<p class="small mute">單字庫太大，考前學不完是正常的：先用「斬殺篩選」把會的字斬掉，「沒學過」會掉很多，再回來看一次。建議值有上限（單字 40、片語 25），再多複習會壓垮你。</p>`}
+    <p class="small mute">粗估：每天新卡 ${totalNew} 張，穩定後每天約 ${totalNew} 分鐘（每張新卡大約帶來 1 分鐘的每日複習量）。每日複習上限${sugRev > set.maxRev ? `會調到 ${sugRev}，免得複習越積越多` : ` ${set.maxRev}`}。</p>
+    <button class="btn sm primary block" disabled=${same} onClick=${() => {
+      store.setSettings(Object.fromEntries([...rows.map(r => [r.k, r.sug]), ['maxRev', sugRev]]));
+      toast('已套用考前步調');
+    }}>${same ? '目前步調已經跟得上' : '套用建議步調'}</button>
+  </div>`;
+}
+
 export function Settings() {
   const S = store.state();
   const set = S.settings;
@@ -55,6 +113,8 @@ export function Settings() {
     <div class="section"><h3>考試日期</h3><div class="card stack">
       <input type="date" value=${set.examDate} onChange=${e => store.setSettings({ examDate: e.target.value })} aria-label="托福考試日期"/>
       <p class="small mute">設定後，所有卡片會在考前至少再出現一次（複習間隔不會超過考試日）。</p>
+      ${set.examDate && html`<${ExamPace}/>`}
+      ${set.examDate && html`<div class="row"><div class="grow"><b style="font-size:15px">考前 ${store.FINAL_WEEK} 天只複習</b><p class="small mute">最後一週不再加新卡，把學過的磨熟。</p></div><${Switch} k="freeze" label="考前一週只複習"/></div>`}
       ${set.examDate && html`<button class="btn sm ghost" style="align-self:flex-start;padding-left:0" onClick=${() => store.setSettings({ examDate: '' })}>清除日期</button>`}
     </div></div>
 

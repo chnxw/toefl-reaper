@@ -18,6 +18,7 @@
   ],
   "shortcuts": [
     { "name": "開始今日收割", "url": "./#study", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "小遊戲", "url": "./#games", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "小遊戲", "url": "./#games", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "A–Z 總單字表", "url": "./#words", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
