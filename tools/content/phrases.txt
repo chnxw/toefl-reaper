@@ -1,0 +1,123 @@
+# kind: acad = 學術/正式片語, idiom = C2 慣用語, pv = 片語動詞, latin = 學術拉丁語
+# kind || phrase || 中文 || English meaning || example
+acad || by the same token || 同樣地；基於同樣理由 || for the same reason; similarly || Higher taxes may discourage consumption; by the same token, subsidies may encourage it.
+acad || to all intents and purposes || 實際上；幾乎等於 || in effect; virtually || The treaty is, to all intents and purposes, dead.
+acad || in the wake of || 在…之後（常指負面事件後） || following and as a result of || Security was tightened in the wake of the attacks.
+acad || at odds with || 與…不一致、相矛盾 || in conflict or disagreement with || His findings are at odds with earlier research.
+idiom || bear the brunt of || 首當其衝；承受最大衝擊 || suffer the worst part of something || Coastal communities will bear the brunt of rising sea levels.
+idiom || a far cry from || 與…相去甚遠 || very different from || The final product was a far cry from the original design.
+acad || lend credence to || 使…更可信 || make something more believable || The new data lend credence to the hypothesis.
+acad || pave the way for || 為…鋪路 || create the conditions that make something possible || The discovery paved the way for modern vaccines.
+acad || give rise to || 引起、導致 || cause something to happen or exist || Rapid urbanization gave rise to new social problems.
+acad || in lieu of || 代替 || instead of || Staff may take time off in lieu of overtime pay.
+acad || on the cusp of || 即將；處於…的邊緣 || at the point when something is about to happen || Scientists believe they are on the cusp of a breakthrough.
+idiom || a double-edged sword || 雙面刃 || something with both advantages and disadvantages || Social media is a double-edged sword for democracy.
+idiom || a watershed moment || 分水嶺、轉捩點 || a turning point after which things change || The 1969 moon landing was a watershed moment in space exploration.
+idiom || run its course || 自然結束、走完全程 || continue until it ends naturally || The epidemic eventually ran its course.
+idiom || fall foul of || 觸犯、與…起衝突 || come into conflict with a rule or authority || The company fell foul of competition law.
+acad || beg the question || 預設結論（循環論證）；引出疑問 || assume the very thing being argued; (informal) raise the question || Saying the book is great because it is a classic begs the question.
+acad || by and large || 大體上 || on the whole || By and large, the reforms have been successful.
+idiom || the lion's share || 最大的一份 || the largest part || The lion's share of the budget goes to defence.
+acad || on a par with || 與…同等 || equal in quality or importance to || Their laboratories are on a par with the best in the world.
+idiom || take something with a grain of salt || 對…持保留態度 || not believe something completely || Take such dramatic predictions with a grain of salt.
+idiom || the jury is still out || 尚無定論 || people have not yet reached a decision || The jury is still out on whether the drug is effective.
+acad || a moot point || 有爭議的問題；已無實際意義的問題 || an issue open to debate, or no longer relevant || Whether the policy would have worked is now a moot point.
+idiom || par for the course || 意料之中、司空見慣 || normal and expected || Delays are par for the course in large construction projects.
+acad || come to terms with || 接受（痛苦的事實） || gradually accept a difficult situation || She slowly came to terms with the diagnosis.
+acad || at the expense of || 以…為代價 || causing harm or loss to || Growth was achieved at the expense of the environment.
+acad || in tandem with || 與…同步、協同 || together with, at the same time as || Wages rose in tandem with productivity.
+acad || with a view to || 為了、以…為目的 || with the intention of || They bought the land with a view to building a school.
+acad || in light of || 鑑於、考慮到 || considering || In light of the new evidence, the case was reopened.
+acad || to the detriment of || 對…有害 || causing harm to || He worked long hours to the detriment of his health.
+acad || a case in point || 恰當的例子 || an example that illustrates what is being discussed || Many cities lack affordable housing; London is a case in point.
+acad || on the grounds that || 以…為理由 || because || The request was refused on the grounds that it was too costly.
+acad || come to the fore || 嶄露頭角、變得重要 || become important or noticeable || Environmental issues came to the fore in the 1970s.
+acad || stand to reason || 合情合理、理所當然 || be logical or obvious || It stands to reason that prices will rise if supply falls.
+acad || call into question || 使…受到質疑 || cause doubt about || The scandal called his integrity into question.
+acad || bring to bear || 施加（影響、壓力）；運用 || apply pressure, influence or expertise || She brought years of experience to bear on the problem.
+acad || by virtue of || 由於、憑藉 || because of, as a result of || She was chosen by virtue of her experience.
+acad || in the face of || 面對（困難）時 || when confronted with || They persisted in the face of fierce opposition.
+acad || to a large extent || 在很大程度上 || mostly, considerably || The outcome depends to a large extent on funding.
+idiom || a vicious circle || 惡性循環 || a situation in which one problem causes another that worsens the first || Poverty and poor health form a vicious circle.
+idiom || tip the balance || 扭轉局勢、起決定作用 || be the deciding factor || Her experience tipped the balance in her favour.
+acad || a stopgap measure || 權宜之計 || a temporary solution || The emergency loan was only a stopgap measure.
+acad || on the brink of || 瀕臨 || very close to (usually something bad) || The species is on the brink of extinction.
+acad || bridge the gap || 縮小差距 || reduce the difference between two things || The programme aims to bridge the gap between theory and practice.
+acad || in hindsight || 事後看來 || looking back with knowledge gained later || In hindsight, the decision was a mistake.
+acad || at stake || 攸關、處於危險中 || at risk; to be won or lost || Millions of jobs are at stake.
+idiom || the tip of the iceberg || 冰山一角 || a small visible part of a much larger problem || The reported cases are only the tip of the iceberg.
+acad || go hand in hand || 密切相關、相伴而來 || be closely connected || Poverty and inequality often go hand in hand.
+acad || hold sway || 佔優勢、有影響力 || have great power or influence || These ideas held sway for centuries.
+idiom || a bone of contention || 爭論的焦點 || a subject of disagreement || Water rights remain a bone of contention between the two states.
+acad || not least || 尤其、特別是 || especially || The plan has many critics, not least the unions.
+acad || to say nothing of || 更不用說 || not to mention || It is expensive, to say nothing of the environmental cost.
+acad || let alone || 更不用說（用於否定） || and certainly not || He can barely afford rent, let alone a house.
+acad || only a matter of time || 遲早的事 || certain to happen eventually || It is only a matter of time before the system fails.
+acad || by no means || 絕不 || not at all || The outcome is by no means certain.
+idiom || come under fire || 受到抨擊 || be strongly criticized || The minister came under fire for the decision.
+acad || at the forefront of || 處於…的最前沿 || in the leading position in || The university is at the forefront of AI research.
+acad || in the long run || 長遠來看 || over a long period of time || The investment will pay off in the long run.
+acad || set in motion || 啟動、使開始 || start a process || The decision set in motion a chain of events.
+idiom || strike a chord || 引起共鳴 || cause an emotional response || Her speech struck a chord with voters.
+idiom || muddy the waters || 把水攪渾、使複雜化 || make a situation more confusing || Contradictory reports only muddied the waters.
+idiom || a red herring || 轉移注意力的東西 || something that misleads or distracts || The missing letter turned out to be a red herring.
+idiom || cut corners || 偷工減料 || do something cheaply or carelessly || The builders cut corners to save money.
+idiom || get to grips with || 開始理解、處理 || begin to understand and deal with || It took me weeks to get to grips with the software.
+idiom || pay lip service to || 口頭上支持 || say you support something without acting on it || The company pays lip service to diversity.
+idiom || a level playing field || 公平競爭的環境 || a situation that is fair for everyone || Regulation aims to create a level playing field.
+idiom || the devil is in the details || 魔鬼藏在細節裡 || problems are hidden in the small details || The plan sounds good, but the devil is in the details.
+idiom || throw the baby out with the bathwater || 因噎廢食 || discard something valuable along with what is unwanted || Scrapping the whole programme would be throwing the baby out with the bathwater.
+idiom || a slippery slope || 滑坡（一旦開始就難以收拾） || a course of action likely to lead to worse outcomes || Critics warn that the law is a slippery slope toward censorship.
+idiom || move the goalposts || 中途改變規則 || unfairly change the rules or conditions || The government keeps moving the goalposts on funding criteria.
+idiom || err on the side of caution || 寧可謹慎 || be overly careful rather than take a risk || When in doubt, err on the side of caution.
+idiom || food for thought || 值得思考的事 || something worth thinking about seriously || The lecture gave us plenty of food for thought.
+acad || in its infancy || 處於初期 || at an early stage of development || Quantum computing is still in its infancy.
+idiom || come full circle || 回到原點 || return to the original position || The debate has come full circle.
+acad || the received wisdom || 公認的看法 || the generally accepted belief || The received wisdom is that rents will keep rising.
+acad || take issue with || 對…提出異議 || disagree with || Several scholars take issue with this interpretation.
+pv || stem from || 源自、起因於 || originate from or be caused by || Many of these problems stem from poverty.
+pv || hinge on || 取決於 || depend entirely on || Everything hinges on the outcome of the vote.
+pv || shy away from || 迴避、退縮 || avoid something because of fear or dislike || The report does not shy away from difficult questions.
+pv || touch on || 簡短提及 || mention briefly || The lecture touched on several related issues.
+pv || iron out || 消除（問題、分歧） || resolve small problems or differences || We still need to iron out a few details.
+pv || phase out || 逐步淘汰 || gradually stop using || The country plans to phase out coal by 2035.
+pv || weigh up || 權衡 || consider carefully before deciding || You need to weigh up the pros and cons.
+pv || rule out || 排除（可能性） || eliminate as a possibility || Police have not ruled out foul play.
+pv || bring about || 造成、引起 || cause something to happen || The reforms brought about significant change.
+pv || cash in on || 利用…獲利 || take advantage of a situation to make money || Companies are cashing in on the trend.
+pv || fall through || 落空、失敗 || fail to happen || The deal fell through at the last minute.
+pv || play down || 淡化、輕描淡寫 || make something seem less important || The government played down the risks.
+pv || come up against || 遭遇（困難） || be faced with a difficulty || The project came up against strong opposition.
+pv || home in on || 鎖定、集中注意於 || focus closely on || Researchers are homing in on the cause of the disease.
+pv || bear out || 證實 || confirm that something is true || The data bear out our hypothesis.
+pv || zero in on || 鎖定、集中於 || direct all attention to || The investigation zeroed in on two suspects.
+acad || in the offing || 即將發生 || likely to happen soon || Further job cuts may be in the offing.
+acad || at a premium || 稀缺、珍貴 || scarce and in high demand || Space is at a premium in the city centre.
+idiom || on the back burner || 暫時擱置 || given low priority for now || The project has been put on the back burner.
+acad || a foregone conclusion || 預料中的結果 || a result that is certain in advance || The election result was a foregone conclusion.
+acad || come into play || 開始起作用 || begin to have an effect || Several factors come into play.
+acad || take into account || 考慮到 || consider when making a judgment || The model takes seasonal variation into account.
+acad || the other side of the coin || 事情的另一面 || the opposite aspect of a situation || The other side of the coin is that costs will rise.
+acad || in the same vein || 同樣地；同一風格 || in the same style or manner || In the same vein, later studies found similar effects.
+acad || on balance || 權衡之下 || after considering all the facts || On balance, the benefits outweigh the risks.
+acad || to that end || 為此 || in order to achieve that aim || We aim to cut emissions; to that end, we are investing in solar power.
+acad || with regard to || 關於 || concerning || With regard to your application, we need more documents.
+acad || insofar as || 就…而言；在…範圍內 || to the extent that || The theory is useful insofar as it explains the data.
+acad || notwithstanding || 儘管 || in spite of || Notwithstanding these limitations, the study is valuable.
+acad || albeit || 雖然、儘管（後接片語） || although || The economy grew, albeit slowly.
+acad || hitherto unknown || 迄今未知的 || not known until now || The team discovered a hitherto unknown species.
+acad || all things considered || 綜合考慮 || taking everything into account || All things considered, the trip was a success.
+acad || first and foremost || 首先、最重要的是 || most importantly || First and foremost, we must ensure safety.
+acad || for all its merits || 儘管有種種優點 || despite its good qualities || For all its merits, the plan is too expensive.
+acad || a far-reaching impact || 深遠的影響 || an effect with wide consequences || The ruling will have a far-reaching impact.
+acad || bear in mind || 記住、考慮到 || remember and consider || Bear in mind that the sample was small.
+latin || de facto || 事實上的（非正式承認） || existing in fact, though not officially || English is the de facto language of science.
+latin || per se || 本身 || by itself, intrinsically || The technology is not harmful per se.
+latin || status quo || 現狀 || the existing state of affairs || Many voters favoured the status quo.
+latin || a priori || 先驗的 || based on reasoning rather than observation || We cannot assume a priori that the effect is causal.
+latin || ad hoc || 臨時的、特設的 || made for a particular purpose only || An ad hoc committee was formed to investigate.
+latin || bona fide || 真正的、真誠的 || genuine, real || She is a bona fide expert in the field.
+latin || vice versa || 反之亦然 || the other way round || Teachers learn from students and vice versa.
+latin || ipso facto || 根據事實本身 || by that very fact || Being popular does not ipso facto make a policy wise.
+latin || caveat emptor || 買者自負 || let the buyer beware || In unregulated markets, caveat emptor applies.
+latin || sine qua non || 必要條件 || an essential condition || Trust is the sine qua non of any partnership.

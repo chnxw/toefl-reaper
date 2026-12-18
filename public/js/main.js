@@ -1,0 +1,77 @@
+import { html, render, useState, useEffect } from '../vendor/preact-htm.js';
+import * as store from './store.js';
+import { setFeedbackPrefs, setVoicePrefs, attachClaudeTts } from './lib.js';
+import { Icon } from './ui.js';
+import { nav, tab, go } from './nav.js';
+import { Home } from './screens/home.js';
+import { ModuleHub, Lesson, Sift, Browse } from './screens/module.js';
+import { Study } from './screens/study.js';
+import { GamesHub, Game } from './screens/games.js';
+import { Stats } from './screens/stats.js';
+import { Settings } from './screens/settings.js';
+import { startReminderLoop } from './remind.js';
+
+const TABS = [
+  { s: 'home', label: '收割', icon: 'home' },
+  { s: 'games', label: '遊戲', icon: 'game' },
+  { s: 'stats', label: '戰績', icon: 'stats' },
+  { s: 'settings', label: '設定', icon: 'gear' },
+];
+const FULL = new Set(['study', 'game', 'sift']);
+
+function App() {
+  const [, setN] = useState(0);
+  useEffect(() => {
+    const re = () => setN(x => x + 1);
+    const a = store.subscribe(re), b = nav.subscribe(re);
+    return () => { a(); b(); };
+  }, []);
+  const S = store.state();
+  useEffect(() => {
+    setFeedbackPrefs({ sound: S.settings.sound, haptics: S.settings.haptics });
+    setVoicePrefs(S.settings.voice, S.settings.rate);
+  }, [S.settings]);
+
+  const r = nav.top();
+  let screen;
+  switch (r.s) {
+    case 'home': screen = html`<${Home}/>`; break;
+    case 'games': screen = html`<${GamesHub}/>`; break;
+    case 'stats': screen = html`<${Stats}/>`; break;
+    case 'settings': screen = html`<${Settings}/>`; break;
+    case 'module': screen = html`<${ModuleHub} mod=${r.mod}/>`; break;
+    case 'lesson': screen = html`<${Lesson} topic=${r.topic} kind=${r.kind}/>`; break;
+    case 'sift': screen = html`<${Sift} mod=${r.mod}/>`; break;
+    case 'browse': screen = html`<${Browse} mod=${r.mod}/>`; break;
+    case 'study': screen = html`<${Study} key=${r.key} route=${r}/>`; break;
+    case 'game': screen = html`<${Game} key=${r.key} id=${r.id} route=${r}/>`; break;
+    default: screen = html`<${Home}/>`;
+  }
+  const root = nav.root();
+  return html`
+    ${screen}
+    ${!FULL.has(r.s) && html`<nav class="tabbar" aria-label="主選單">
+      ${TABS.map(t => html`<button class=${root === t.s ? 'on' : ''} onClick=${() => tab(t.s)} aria-current=${root === t.s ? 'page' : null}>
+        <${Icon} n=${t.icon}/>${t.label}</button>`)}
+    </nav>`}`;
+}
+
+// Android / desktop Chrome: keep the install prompt for the button in Settings.
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
+
+async function boot() {
+  await store.load();
+  // App shortcuts (#study, #games) from the home-screen icon.
+  const h = location.hash.slice(1);
+  if (h === 'games' || h === 'stats' || h === 'settings') tab(h);
+  else if (h === 'study') go({ s: 'study', mod: 'mix' });
+  const root = document.getElementById('app');
+  root.textContent = '';
+  render(html`<${App}/>`, root);
+  startReminderLoop();
+  if (!window.speechSynthesis && window.claude?.use) window.claude.use('tts').then(t => t && attachClaudeTts(t)).catch(() => {});
+  if ('serviceWorker' in navigator && !window.claude) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+boot();

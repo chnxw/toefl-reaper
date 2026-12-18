@@ -1,0 +1,193 @@
+# Format: ## kind | 中文名 | 說明
+# Q: question || opt | opt | opt | opt || answer index || explanation
+
+## col | 搭配詞 | 母語者的「固定組合」：動詞＋名詞、形容詞＋名詞
+Q: The committee eventually ___ a consensus after hours of debate. || reached | made | did | got || 0 || reach a consensus（也可 arrive at / build a consensus），不說 make / do a consensus。
+Q: The researchers ___ a hypothesis based on their preliminary observations. || formulated | did | made up | built up || 0 || formulate / advance / put forward a hypothesis。
+Q: The new evidence ___ doubt on the official account. || casts | throws up | puts | gives || 0 || cast doubt on = 使人懷疑。
+Q: The scandal dealt a severe ___ to the minister's reputation. || blow | hit | punch | strike || 0 || deal a blow to = 給…重大打擊。
+Q: Scientists have ___ considerable progress in understanding the disease. || made | done | taken | got || 0 || make progress。
+Q: The government has come under ___ criticism for its handling of the crisis. || fierce | big | high | tall || 0 || fierce / heavy / intense criticism。
+Q: The findings ___ light on the origins of the disease. || shed | spread | threw out | gave || 0 || shed / throw light on = 闡明。
+Q: We need to ___ a balance between growth and sustainability. || strike | hit | make up | catch || 0 || strike a balance = 取得平衡。
+Q: The policy had a ___ impact on rural communities. || profound | deep-seated | thick | tall || 0 || profound / significant / major impact。deep-seated 用於偏見、恐懼。
+Q: It is important to ___ a distinction between correlation and causation. || draw | pull | take | set || 0 || draw / make a distinction。
+Q: The proposal ___ fierce opposition from local residents. || met with | encountered with | faced up | came over || 0 || meet with opposition；encounter 是及物動詞，不加 with。
+Q: The study ___ the groundwork for future research. || laid | lay | put | set up || 0 || lay the groundwork（lay 的過去式是 laid；lay 也是 lie 的過去式，陷阱）。
+Q: The new law will come into ___ next January. || force | power | action | practice || 0 || come into force = 生效（亦可 take effect）。
+Q: The company ___ a profit for the first time in five years. || turned | did | took | got || 0 || turn / make a profit。
+Q: Her argument ___ little weight with the committee. || carried | took | brought | lifted || 0 || carry weight = 有分量、有影響力。
+Q: The disease poses a serious ___ to public health. || threat | fear | harm | worry || 0 || pose a threat / risk / challenge。
+Q: The results were ___ significant (p < 0.01). || statistically | numerically | mathematically | countably || 0 || statistically significant = 統計上顯著。
+Q: The theory has gained wide ___ among historians. || currency | money | coinage | cash || 0 || gain currency = 被廣泛接受、流行起來。C2 必會。
+Q: The report ___ a grim picture of the economy. || paints | draws up | makes | writes || 0 || paint a (grim / bleak / rosy) picture of。
+Q: The plan was met with ___ scepticism. || widespread | broad-minded | far | open || 0 || widespread scepticism / concern / support。
+Q: Critics have ___ concerns about the safety of the vaccine. || raised | risen | aroused up | lifted || 0 || raise concerns；rise 是不及物動詞。
+Q: The government ___ measures to curb inflation. || took | did | made | gave || 0 || take measures / steps / action。
+Q: The theory ___ under close scrutiny after the replication failure. || came | went | fell | got || 0 || come under scrutiny / fire / attack。
+Q: The discovery ___ a turning point in medical history. || marked | signed | noted | pointed || 0 || mark a turning point / milestone。
+Q: His behaviour ___ the bounds of acceptable conduct. || overstepped | overtook | overcame | overran || 0 || overstep the bounds / mark = 逾越分寸。
+Q: The city ___ host to over a million visitors a year. || plays | does | makes | serves || 0 || play host to = 接待、作為…的舉辦地。
+Q: The ___ majority of respondents opposed the plan. || overwhelming | overflowing | overpowering | overall || 0 || the overwhelming / vast majority。
+Q: A ___ of research suggests that bilingualism may delay dementia. || growing body | rising heap | large mass | big pile || 0 || a (growing) body of research / evidence。
+Q: The idea ___ root in the eighteenth century. || took | made | got | grew || 0 || take root = 生根、確立。
+Q: The authorities ___ a blind eye to the corruption. || turned | made | closed | shut || 0 || turn a blind eye to = 睜一隻眼閉一隻眼。
+Q: The experiment ___ disappointing results. || yielded | gave off | brought about | took out || 0 || yield / produce results。
+Q: The new evidence ___ the original theory. || bears out | bears up | carries out | holds up || 0 || bear out = 證實。
+Q: The paper makes a ___ contribution to the field. || significant | heavy | thick | deep || 0 || make a significant / valuable contribution。
+Q: The company is ___ fire for its labour practices. || under | on | in | at || 0 || be under fire = 受到抨擊。
+Q: Her proposal ___ a chord with many voters. || struck | hit | played | rang || 0 || strike a chord = 引起共鳴。
+Q: The two sides failed to ___ their differences. || resolve | solve out | answer | fix up || 0 || resolve / settle differences。
+Q: The museum's collection ___ the entire history of Chinese ceramics. || spans | stretches over to | ranges | covers up || 0 || span = 橫跨（時間、範圍）。
+Q: The tragedy ___ a national debate on gun control. || sparked | fired | lit up | burned || 0 || spark a debate / controversy。
+
+## prep | 介系詞搭配 | 依存介系詞：形容詞、動詞、名詞固定搭配
+Q: The two theories are at odds ___ each other. || with | to | against | from || 0 || at odds with = 與…不一致。
+Q: The policy was criticized for being detrimental ___ small businesses. || to | for | on | against || 0 || detrimental to = 對…有害。
+Q: Her success is largely attributable ___ hard work. || to | for | with | on || 0 || attributable to = 可歸因於。
+Q: The study was conducted ___ collaboration with three universities. || in | by | with | under || 0 || in collaboration with。
+Q: The results are consistent ___ previous findings. || with | to | for | about || 0 || consistent with = 與…一致。
+Q: He was accused ___ plagiarism. || of | for | with | about || 0 || accuse sb of；charge sb with；blame sb for。
+Q: The policy is predicated ___ the assumption that markets are efficient. || on | to | with | for || 0 || be predicated on = 以…為前提。
+Q: She is adept ___ handling difficult negotiations. || at | for | on | of || 0 || adept at = 擅長。
+Q: The region is prone ___ earthquakes. || to | for | of | with || 0 || prone to = 易於、傾向於。
+Q: The expansion is contingent ___ funding. || on | to | for | with || 0 || contingent on / upon = 取決於。
+Q: We must not lose sight ___ the original objective. || of | on | at | for || 0 || lose sight of = 忽略、忘記。
+Q: The decision is subject ___ approval by the board. || to | for | under | of || 0 || subject to = 須經…；受…支配。
+Q: These figures are in line ___ expectations. || with | to | for | on || 0 || in line with = 符合。
+Q: The author draws ___ a wide range of sources. || on | out | at | for || 0 || draw on = 利用、借鑑。
+Q: The proposal met with resistance ___ the part of the unions. || on | by | at | in || 0 || on the part of = 來自…方面。
+Q: There is a growing demand ___ renewable energy. || for | of | on | to || 0 || demand for。
+Q: The reef is home ___ thousands of species. || to | of | for | with || 0 || be home to = 是…的棲息地。
+Q: The old town is steeped ___ history. || in | with | of | on || 0 || steeped in = 充滿、浸潤於。
+Q: The findings have important implications ___ public policy. || for | to | on | about || 0 || implications for。
+Q: She was instrumental ___ securing the funding. || in | to | for | at || 0 || instrumental in + Ving = 在…起關鍵作用。
+Q: Such a policy would be tantamount ___ censorship. || to | with | as | for || 0 || tantamount to = 等同於。
+Q: The professor took issue ___ my methodology. || with | about | at | on || 0 || take issue with = 對…提出異議。
+Q: He has a penchant ___ obscure jargon. || for | to | of | with || 0 || a penchant for = 偏好。
+Q: The scheme is open ___ abuse. || to | for | of | with || 0 || open to abuse = 容易被濫用。
+Q: The minister was oblivious ___ the growing anger. || to | at | in | over || 0 || oblivious to / of = 未察覺。
+Q: Membership is conditional ___ paying the annual fee. || on | to | with | at || 0 || conditional on / upon。
+
+## nuance | 易混淆字 | 看起來像、意思差很多的 C2 字
+Q: The senator was formally ___ by her colleagues for violating ethics rules. || censured | censored | censed | sensored || 0 || censure = 正式譴責；censor = 審查刪除。
+Q: The candidate ___ the rules by accepting undeclared donations. || flouted | flaunted | floated | flounced || 0 || flout = 公然藐視（規則）；flaunt = 炫耀。
+Q: From his tone, I ___ that he was unhappy with the decision. || inferred | implied | imposed | inducted || 0 || infer = 推斷（聽者）；imply = 暗示（說者）。
+Q: The new manager is ___ about safety procedures — she checks everything twice. || scrupulous | scrumptious | scurrilous | squeamish || 0 || scrupulous = 一絲不苟；scurrilous = 惡意誹謗的。
+Q: A judge must remain ___ throughout the trial. || disinterested | uninterested | disinteresting | uninteresting || 0 || disinterested = 公正無私；uninterested = 不感興趣。
+Q: The new regulations had a ___ effect on the industry, forcing overdue reforms. || salutary | salubrious | solitary | sanitary || 0 || salutary = 有益的（尤指雖不愉快卻有益）；salubrious = 有益健康的（氣候、環境）。
+Q: The government's response was ___ ; it did the bare minimum. || perfunctory | peremptory | preemptive | perpetual || 0 || perfunctory = 敷衍的；peremptory = 專橫的。
+Q: Rising sea levels pose an ___ threat to coastal cities. || imminent | eminent | immanent | emanant || 0 || imminent = 迫在眉睫；eminent = 傑出的；immanent = 內在的。
+Q: The ___ cause of the fire was faulty wiring. || principal | principle | primal | principled || 0 || principal = 主要的（形容詞）；principle = 原則（名詞）。
+Q: Her speech was so ___ that the audience was moved to tears. || affecting | effecting | affected | infected || 0 || affecting = 感人的；affected = 做作的。
+Q: The CEO's ___ remarks offended many employees. || tactless | tactile | tactical | tacit || 0 || tactless = 不圓滑的；tacit = 心照不宣的。
+Q: The argument is ___ : it sounds convincing but collapses under scrutiny. || specious | spacious | special | speculative || 0 || specious = 似是而非的。
+Q: The lecture was so ___ that half the students fell asleep. || soporific | sophomoric | sonorous | somatic || 0 || soporific = 催眠的、令人昏昏欲睡。
+Q: The new evidence ___ the defendant's alibi. || corroborates | collaborates | corrodes | collates || 0 || corroborate = 證實；collaborate = 合作。
+Q: The data are ___ — they could support either interpretation. || equivocal | equivalent | equitable | equable || 0 || equivocal = 模稜兩可的；equitable = 公平的；equable = 平和的。
+Q: The minister's statement was deliberately ___, leaving room for multiple interpretations. || ambiguous | ambivalent | ambidextrous | amphibious || 0 || ambiguous = 意義模糊；ambivalent = 心態矛盾。
+Q: I feel ___ about the move — excited but also anxious. || ambivalent | ambiguous | ambient | ambitious || 0 || ambivalent = 矛盾的（情感）。
+Q: The negotiations reached an ___, with neither side willing to compromise. || impasse | impulse | impetus | imposition || 0 || impasse = 僵局；impetus = 推動力。
+Q: Don't ___ the importance of sleep for memory. || underestimate | undermine | undergo | underpin || 0 || underestimate = 低估；undermine = 削弱；underpin = 支撐。
+Q: The town council's decision was ___ ; there was no legal basis for it. || arbitrary | arbitrage | arbitrated | arbiter || 0 || arbitrary = 武斷、隨意的。
+Q: He was ___ in his praise, calling it the finest novel of the decade. || effusive | elusive | illusive | effulgent || 0 || effusive = 熱情洋溢的（讚美）；elusive = 難以捉摸的。
+Q: The proof is ___ in its simplicity: one equation explains everything. || elegant | eloquent | elegiac | elephantine || 0 || elegant = 簡潔優美；eloquent = 口才好的；elegiac = 哀傷的。
+Q: The vaccine proved ___ against all known variants. || efficacious | efficient | officious | effusive || 0 || efficacious = 有療效的；efficient = 有效率的；officious = 愛管閒事的。
+Q: The proposal was ___ dismissed without discussion. || summarily | summatively | summery | summarizingly || 0 || summarily = 草率地、立即地。
+Q: The negotiations were conducted in a spirit of ___ cooperation. || mutual | mutable | mutinous | muted || 0 || mutual = 相互的；mutable = 易變的。
+Q: The report was ___ : it covered every conceivable aspect of the issue. || exhaustive | exhausting | exhausted | exhaustible || 0 || exhaustive = 詳盡無遺的；exhausting = 令人疲憊的。
+Q: The professor's ___ manner made students afraid to ask questions. || imperious | impervious | imperial | impious || 0 || imperious = 傲慢專橫；impervious = 不受影響的、不透水的。
+Q: The material is ___ to water, making it ideal for raincoats. || impervious | imperious | impetuous | impious || 0 || impervious to = 不受…影響、不透（水）。
+Q: Her ___ decision to quit without a plan surprised everyone. || impetuous | impervious | impeccable | imperturbable || 0 || impetuous = 衝動的；imperturbable = 冷靜沉著的。
+Q: The ___ of the evidence led to the case being dismissed. || paucity | plethora | parity | panacea || 0 || paucity = 缺乏；plethora = 過多；panacea = 萬靈丹。
+Q: There is no ___ for climate change; it requires many different solutions. || panacea | paucity | paradigm | parity || 0 || panacea = 萬靈丹。
+Q: The novel's ___ prose made it a joy to read. || lucid | ludicrous | lurid | lucrative || 0 || lucid = 清晰易懂的；lurid = 聳動、俗豔的；lucrative = 賺錢的。
+Q: The tabloid published ___ details of the crime. || lurid | lucid | languid | limpid || 0 || lurid = 聳動、駭人聽聞的。
+Q: The minister ___ his earlier statement after the facts emerged. || recanted | recounted | recapped | recast || 0 || recant = 公開撤回（言論、信仰）。
+Q: The company's ___ growth left it heavily indebted. || breakneck | breakthrough | breakaway | breakable || 0 || breakneck = 極快速、危險的（速度）。
+Q: His ___ attitude toward deadlines frustrated the whole team. || cavalier | cavernous | cathartic | candid || 0 || cavalier = 漫不經心、傲慢的。
+Q: She gave a ___ account of the meeting, omitting nothing. || meticulous | meretricious | mercurial | metaphorical || 0 || meticulous = 一絲不苟；meretricious = 華而不實；mercurial = 善變的。
+Q: The leader's ___ temperament made him unpredictable. || mercurial | meticulous | mercenary | merciful || 0 || mercurial = 情緒多變的。
+Q: The scholar's ___ knowledge of the period impressed the panel. || encyclopedic | encyclical | encumbered | encrypted || 0 || encyclopedic = 淵博的。
+Q: The minister ___ any knowledge of the affair. || disavowed | disabused | disarmed | discerned || 0 || disavow = 否認；disabuse = 糾正（錯誤觀念）。
+
+## reg | 語域 | 正式 vs 口語：學術寫作與 email 用字
+Q: In an academic essay, which is the best replacement for "get rid of"? || eliminate | ditch | dump | chuck out || 0 || eliminate 正式；其餘為口語。
+Q: Formal equivalent of "look into" (a problem): || investigate | check out | dig around | poke at || 0 || investigate / examine。
+Q: Formal equivalent of "a lot of" (uncountable): || a considerable amount of | loads of | tons of | a bunch of || 0 || 不可數用 a considerable amount of；可數用 a large number of。
+Q: Which sentence suits a formal email to a professor? || I would be grateful if you could send me the reading list. | Can you send me the reading list ASAP? | Send me the reading list pls. | Gimme the reading list, thanks! || 0 || I would be grateful if you could… 是最安全的正式請求句型。
+Q: Most appropriate for academic writing: || The results were inconclusive. | The results were kind of all over the place. | The results were a total mess. | The results were sort of meh. || 0 || inconclusive = 無定論的。
+Q: Formal for "find out": || ascertain | suss out | figure out | sniff out || 0 || ascertain = 查明、確定。
+Q: In an academic discussion post, the best way to disagree: || While Ana raises a valid point, I would argue that... | Ana is totally wrong because... | That's a dumb idea, Ana. | Nah, I don't buy it... || 0 || 先肯定再提出不同觀點（新制托福 Academic Discussion 高分寫法）。
+Q: Formal equivalent of "put up with": || tolerate | stand for it | live with it | lump it || 0 || tolerate / endure。
+Q: Which connector is most formal? || Furthermore, | Plus, | Also, | And another thing, || 0 || Furthermore / Moreover / In addition。
+Q: Formal for "think about" (a proposal): || consider | mull it over | chew on | kick around || 0 || consider / contemplate。
+Q: Most appropriate opening for a formal complaint letter: || I am writing to express my concern regarding... | Hey, I've got a bone to pick with you about... | So, what's up with... | Listen, I'm really annoyed about... || 0 || I am writing to… 是正式書信標準開頭。
+Q: "The experiment didn't work" — best academic version: || The experiment failed to produce the expected results. | The experiment flopped. | The experiment went belly up. | The experiment was a dud. || 0 || flop / go belly up / dud 皆為口語。
+Q: Formal for "seem to": || appear to | look like they | kinda | sort of || 0 || appear to 較正式。
+Q: Which closing is most appropriate in an email to a professor? || Thank you for your time and consideration. | Later! | Cheers mate, | Talk soon, xoxo || 0 || 新制托福 Write an Email 的得體結尾。
+Q: Formal for "about" (approximately): || approximately | roughly-ish | give or take | ballpark || 0 || approximately / roughly。
+Q: Formal for "show" (data): || demonstrate | flag up | let on | spill || 0 || demonstrate / indicate / reveal。
+Q: Formal for "go down" (numbers): || decrease | drop off a cliff | nosedive | tank || 0 || decrease / decline / fall。
+Q: Most suitable for a TOEFL academic discussion: || From my perspective, the benefits clearly outweigh the drawbacks. | Honestly, it's a no-brainer. | I mean, who cares? | It's whatever, really. || 0 || From my perspective… 正式、立場清楚。
+
+## conn | 褒貶色彩 | 同義字的情感與態度差異
+Q: Which word gives the most positive description of someone who spends little money? || frugal | stingy | miserly | tight-fisted || 0 || frugal = 節儉（褒）；stingy / miserly = 小氣（貶）。
+Q: Most negative way to describe someone who is determined: || pig-headed | resolute | tenacious | steadfast || 0 || pig-headed = 頑固（貶）；其餘為褒。
+Q: Most positive description of a curious person: || inquisitive | nosy | prying | meddlesome || 0 || inquisitive = 好奇、求知（中性偏褒）；nosy / prying = 愛管閒事。
+Q: Most neutral word for a group of people gathered for a protest: || crowd | mob | rabble | horde || 0 || mob / rabble / horde 帶貶義。
+Q: Which describes a slim person most positively? || slender | skinny | scrawny | gaunt || 0 || slender = 苗條；scrawny / gaunt = 瘦巴巴、憔悴。
+Q: Most negative word for a person who strongly supports a cause: || fanatic | advocate | proponent | champion || 0 || fanatic = 狂熱分子（貶）。
+Q: Most positive description of someone confident: || self-assured | arrogant | cocky | conceited || 0 || self-assured = 自信（褒）；其餘為自大。
+Q: Which word for "old" is most respectful? || venerable | decrepit | antiquated | doddering || 0 || venerable = 德高望重的。
+Q: Most negative way to describe someone who often changes their mind: || fickle | flexible | adaptable | open-minded || 0 || fickle = 善變、反覆無常（貶）。
+Q: Which word implies a plan was dishonestly clever? || devious | ingenious | inventive | resourceful || 0 || devious = 狡詐的；ingenious = 巧妙的（褒）。
+Q: Which is most negative for someone who talks too much? || long-winded | articulate | eloquent | expressive || 0 || long-winded = 冗長囉嗦。
+Q: Most positive word for an inexpensive product: || affordable | cheap | shoddy | tacky || 0 || affordable = 價格親民；cheap 常暗示劣質。
+Q: Which word suggests excessive, dangerous pride? || hubris | dignity | self-respect | poise || 0 || hubris = 傲慢自大（常導致失敗）。
+Q: "She is ___ in her beliefs." — which is praise? || principled | dogmatic | doctrinaire | bigoted || 0 || principled = 有原則；dogmatic / doctrinaire = 教條；bigoted = 偏執。
+Q: Most negative word for a smell: || stench | scent | fragrance | aroma || 0 || stench = 惡臭。
+Q: Which describes a careful spender as wasteful-free in a positive way? || thrifty | parsimonious | penny-pinching | cheapskate || 0 || thrifty = 節儉（褒）；parsimonious = 吝嗇（貶）。
+Q: Most negative way to describe a cautious person: || timid | prudent | careful | circumspect || 0 || timid = 膽小；prudent / circumspect = 審慎（褒）。
+
+## natural | 自然度 | 哪一句才是母語者會說的？
+Q: Which is the most natural way to express a strong preference? || I'd much rather walk. | I'd very rather walk. | I'd more rather walk. | I'd rather much walk. || 0 || would much rather = 非常寧願。
+Q: Most natural: || The flight was delayed due to dense fog. | The flight was delayed due to strong fog. | The flight was delayed due to thick rain. | The flight delayed because of heavy fog. || 0 || dense / thick / heavy fog；heavy rain；strong 不修飾 fog。
+Q: Which would a native speaker say? || It's highly unlikely that he'll agree. | It's strongly unlikely that he'll agree. | It's deeply unlikely that he'll agree. | It's heavily unlikely that he'll agree. || 0 || highly unlikely / highly likely。
+Q: Most natural: || She's a heavy smoker. | She's a strong smoker. | She's a hard smoker. | She's a thick smoker. || 0 || heavy smoker / drinker。
+Q: Most natural: || I'm bitterly disappointed. | I'm bitterly happy. | I'm sourly disappointed. | I'm bitterly surprised. || 0 || bitterly disappointed / cold / opposed。
+Q: Most natural: || We had a narrow escape. | We had a thin escape. | We had a slim escape. | We had a tight escape. || 0 || a narrow escape = 九死一生。
+Q: Most natural: || He was sound asleep. | He was quick asleep. | He was hard asleep. | He was heavy asleep. || 0 || sound / fast asleep。
+Q: Most natural: || The idea is utterly ridiculous. | The idea is utterly interesting. | The idea is utterly good. | The idea is utterly nice. || 0 || utterly 多修飾極端或負面形容詞（ridiculous, absurd, impossible）。
+Q: Most natural: || I'm absolutely exhausted. | I'm absolutely tired. | I'm very exhausted totally. | I'm absolutely bit tired. || 0 || 極端形容詞（exhausted, furious）用 absolutely；一般形容詞（tired）用 very。
+Q: Most natural reply to "Thanks so much for your help!": || Don't mention it. | Don't say it. | No mention. | Not mention it. || 0 || Don't mention it = 不客氣。
+Q: Most natural: || The decision was taken behind closed doors. | The decision was taken behind shut doors. | The decision was taken behind locked gates. | The decision was taken behind closed windows. || 0 || behind closed doors = 秘密進行。
+Q: Most natural: || There's a grain of truth in what he says. | There's a seed of truth in what he says. | There's a crumb of truth in what he says. | There's a drop of truth in what he says. || 0 || a grain / kernel of truth。
+Q: Most natural: || I'll give it some thought. | I'll make it some thought. | I'll do some thought. | I'll take some thought. || 0 || give sth some thought。
+Q: Most natural: || The film received rave reviews. | The film received raving reviews. | The film received rage reviews. | The film received rave critiques. || 0 || rave reviews = 好評如潮。
+Q: Most natural: || His argument doesn't hold water. | His argument doesn't hold liquid. | His argument doesn't carry water. | His argument doesn't keep water. || 0 || hold water = 站得住腳。
+Q: Most natural: || Prices have risen sharply. | Prices have risen strongly high. | Prices have grown expensive. | Prices have gone up steeply high. || 0 || rise sharply / steeply / dramatically。
+Q: Most natural: || She made a valid point. | She did a valid point. | She took a valid point. | She gave a valid point. || 0 || make a point。
+Q: Most natural: || The project is behind schedule. | The project is after schedule. | The project is late of schedule. | The project is under schedule. || 0 || behind / ahead of / on schedule。
+
+## form | 詞形變化 | 新制托福 Complete the Words 的核心：字根與詞性
+Q: The ___ of the two datasets revealed several discrepancies. (COMPARE) || comparison | comparative | comparability | comparing of || 0 || the + 名詞 + of → comparison。
+Q: The government's decision was widely seen as ___. (RESPONSIBLE) || irresponsible | unresponsible | disresponsible | inresponsible || 0 || responsible 的反義前綴是 ir-。
+Q: The species is now ___ endangered. (CRITICAL) || critically | critical | criticizably | criticisingly || 0 || 修飾形容詞 endangered → 副詞 critically。
+Q: Her ___ to detail is remarkable. (ATTEND) || attention | attendance | attendant | attendee || 0 || attention to detail = 注重細節。
+Q: The results were statistically ___. (SIGNIFY) || significant | signifying | significative | signified || 0 || statistically significant。
+Q: The ___ of fossil fuels is limited. (AVAILABLE) || availability | availableness | available | avail || 0 || 名詞 availability。
+Q: Such behaviour is ___ in a professional setting. (ACCEPT) || unacceptable | inacceptable | disacceptable | nonacceptable || 0 || un- + acceptable。
+Q: Critics questioned the ___ of the survey's methodology. (VALID) || validity | validation | validness | valiance || 0 || validity = 有效性。
+Q: The damage is largely ___ — once it happens, it cannot be undone. (REVERSE) || irreversible | unreversible | nonreversible | disreversible || 0 || ir- + reversible。
+Q: The committee reached a ___ decision. (UNANIMITY) || unanimous | unanimity | unanimously | unanimitous || 0 || 形容詞 unanimous = 全體一致的。
+Q: The drug's side effects are ___ ; most patients never notice them. (NEGLECT) || negligible | neglectful | negligent | neglected || 0 || negligible = 可忽略的；negligent = 疏忽的（失職）。
+Q: The region has undergone rapid ___. (URBAN) || urbanization | urbanity | urbanism | urbanness || 0 || urbanization = 都市化；urbanity = 溫文儒雅（陷阱）。
+Q: His ___ eventually paid off. (PERSIST) || persistence | persistance | persistent | persisted || 0 || 拼字陷阱：persistence（-ence）。
+Q: Such claims are ___ with current technology. (PROVE) || unprovable | improvable | inprovable | misprovable || 0 || improvable = 可改進的（陷阱）。
+Q: The country's heavy ___ on tourism is risky. (DEPEND) || dependence | dependance | depending | dependent || 0 || 拼字：dependence。
+Q: The report highlighted the ___ of the programme. (EFFECTIVE) || effectiveness | effectivity | effectiveship | effectivism || 0 || effectiveness。
+Q: The decision had ___ consequences that no one had predicted. (FORESEE) || unforeseen | unforseen | foreseeing | foresighted || 0 || 拼字：unforeseen（fore + seen）。
+Q: The theory provides a ___ framework for the analysis. (CONCEPT) || conceptual | conceptive | conceptional | conceptuous || 0 || conceptual framework。
+Q: There has been a marked ___ in air quality since the ban. (IMPROVE) || improvement | improval | improvance | improvation || 0 || improvement。
+Q: The witness's account was ___ with the physical evidence. (CONSIST) || consistent | consisting | consistant | consisted || 0 || 拼字：consistent。

@@ -1,0 +1,52 @@
+# Build a Sentence (new TOEFL writing task 1 style)
+# context || chunks in correct order separated by " / " || distractor
+Did you manage to finish the lab report? || Not only / did I / finish it, / but I / also / proofread / it twice. || have
+Why was the meeting postponed? || Apparently, / the director / insisted that / it / be rescheduled / for next week. || was
+Have you read the new climate report? || I haven't, / but I've heard / it is considered / one of the most / comprehensive / studies to date. || more
+What did the professor ask you about your thesis? || She wanted to know / whether I had / considered / any alternative / explanations. || did
+Why didn't you go to the conference? || Had I / known about it / earlier, / I would / have registered. || If
+I'm new here. Any questions about the library? || Could you / tell me / what time / it / closes / on weekends? || does
+How was the field trip? || Rarely / have I / seen / such a / diverse / ecosystem. || did
+Why do you look so tired? || I've been / working on / this experiment / since / six o'clock / this morning. || for
+Did the team ever find the error? || It was / only after / rerunning the code / that they / noticed / the bug. || when
+Should I bring anything to the seminar? || You needn't / bring / anything, / but a notebook / might / come in handy. || to
+What surprised you most about the results? || What / struck me / was / how quickly / the bacteria / adapted. || did
+Are you going to apply for the scholarship? || I would / if I / were / a little / more confident / about my grades. || am
+How did the experiment go? || Not until / the third trial / did we / obtain / reliable / results. || we did
+Why did you change your research topic? || My advisor / suggested / that I / focus on / a narrower / question. || focused
+Did you hear about the new attendance policy? || Yes, / it is said / to have been / drafted / without consulting / the students. || being
+Can I borrow your lecture notes? || Sure, / provided that / you / return them / before / the exam. || will
+What do you think of the new dean? || She is / by far / the most / approachable / administrator / we've had. || more
+Why is the main road closed? || It's / being / resurfaced, / so we'll / have to / take a detour. || been
+Did you finish this week's reading? || I'd rather / you / didn't ask / — I've barely / started / it. || don't
+Is the professor strict about deadlines? || Under no circumstances / will she / accept / late submissions / without / a medical note. || she will
+What was the lecture about? || It focused on / the extent / to which / climate / shapes / human migration. || what
+Did you enjoy the documentary? || I did, / though / I wish / it had / gone into / more depth. || would
+How's your research going? || The more / data / I collect, / the less / certain / I become. || most
+Did the council approve the budget? || They did, / albeit / with / several / significant / amendments. || although
+Why did that study get so much attention? || Its findings / challenged / a theory / that had / gone unquestioned / for decades. || has
+Where should I submit this form? || You can / leave it / with the secretary, / whose office / is / on the second floor. || who
+Have you chosen a dissertation topic yet? || I'm torn / between / studying / urban heat islands / and / coastal erosion. || to study
+Why are you rewriting the introduction? || My supervisor / felt / it didn't / make clear / what the paper / was about. || was the paper
+Is the new exhibition worth visiting? || Absolutely — / so impressive / were the exhibits / that / I went back / twice. || was
+Did the new medication help her? || It seems / to have / reduced / her symptoms, / at least / temporarily. || reducing
+Why didn't Mark come to the lab today? || He / must have / forgotten / that the session / had been / moved. || should
+Are these results reliable? || They're / promising, / but they / need to / be replicated / on a larger scale. || replicate
+Which elective would you recommend? || I'd recommend / the one / taught by / Dr. Lee, / which / covers / statistics in depth. || who
+What did you think of last night's debate? || Neither / of the candidates / was able / to answer / the question / convincingly. || were
+Did the company respond to the complaints? || Only when / the story / went viral / did they / issue / an apology. || they did
+Why do you always study in the library? || I find / it / much easier / to concentrate / when / it's quiet. || concentrating
+Is it true the museum is closing? || So I've heard; / it is / thought / to be facing / serious / financial difficulties. || face
+How long have you lived in Taipei? || By next June, / I will / have been living / here / for / a decade. || had
+How was the conference? || The keynote speaker, / whom / few / had heard of, / gave / the best talk. || which
+Did you fill out the course survey? || I would have, / but / the link / I was sent / didn't / work. || it
+Should we start without Professor Chen? || Let's / wait / until / she / arrives / — she won't be long. || will arrive
+Why didn't you take the job offer? || Accepting it / would have meant / relocating / to a city / I / didn't like. || relocate
+Do you know where the seminar is this week? || I have / no idea / where / it is / being held / this time. || is it
+Was the hike as difficult as they said? || Exhausting / as it was, / it / was / well worth / the effort. || despite
+Has your paper been accepted? || Not yet; / the reviewers / have asked / that / the methods section / be expanded. || is
+Why are you so worried about the presentation? || It's not / so much / the content / as / the time limit / that worries me. || than
+Did the tutor explain the grading criteria? || Yes, / and / they are / far stricter / than / I expected. || is
+What happened to the old science building? || It / is / being / converted / into / a student center. || been
+Will you join the study group tonight? || I would / love to, / but / I promised / to help / my roommate move. || helping
+Why does the lab back up data every hour? || Were / the equipment / to fail / mid-trial, / the data / would be lost. || If

@@ -1,0 +1,275 @@
+# Format
+# ## id | 中文標題 | English title | CEFR
+# RULE: one or more lines (until first item)
+# MC: question || opt | opt | opt | opt || answer index || explanation
+# ERR: sentence with 4 [bracketed] parts || index of wrong part || correction || explanation
+
+## inv-neg | 否定副詞倒裝 | Negative inversion | C1
+RULE: 否定或限制性副詞放句首時，主要子句要倒裝成「助動詞＋主詞＋動詞」。
+常見：Never / Seldom / Rarely / Hardly…when / Scarcely…when / No sooner…than / Not until… / Only after… / Only by… / Under no circumstances / On no account / Little / Nowhere / Not only…but also。
+注意：Only after / Not until 後面的子句不倒裝，倒裝的是後面的主要子句。
+例：Seldom have I seen such candour. ／ Not until the data were re-analysed did the error emerge.
+MC: No sooner ___ the lecture than the fire alarm went off. || had the professor begun | the professor had begun | did the professor begin | has the professor begun || 0 || No sooner 搭配過去完成式倒裝：had + S + p.p. … than + 過去式。
+MC: Only after the samples had been contaminated ___ the protocol was flawed. || did the team realize | the team realized | had realized the team | the team did realize || 0 || Only after + 子句置首，倒裝發生在「主要子句」（did the team realize），after 子句本身不倒裝。
+MC: Little ___ that the experiment would overturn decades of consensus. || did they suspect | they suspected | they did suspect | suspected they || 0 || Little 置首表「幾乎沒有、根本沒」→ 否定意味 → 倒裝 did they suspect。
+MC: Under no circumstances ___ to leave the laboratory unattended. || are students permitted | students are permitted | students permitted | permitted are students || 0 || Under no circumstances 置首 → be 動詞與主詞倒裝。
+ERR: Hardly [had the votes] been counted [than] the opposition [demanded] a [recount]. || 1 || when || Hardly / Scarcely 搭配 when（或 before）；只有 No sooner 才搭配 than。
+ERR: Not only [the theory explains] the anomaly, but it also [predicts] phenomena [that] had never [been observed]. || 0 || does the theory explain || Not only 置首要倒裝：Not only does the theory explain…
+ERR: Rarely [a single discovery has] reshaped [an entire] discipline [as profoundly] as [did] Darwin's. || 0 || has a single discovery || Rarely 置首要倒裝；句尾 as did Darwin's 是比較子句的正式倒裝，正確。
+MC: Nowhere ___ more evident than in the collapse of coastal fisheries. || is the impact of overfishing | the impact of overfishing is | does the impact of overfishing | the impact of overfishing has || 0 || Nowhere（否定地點）置首 → is + 主詞倒裝。
+ERR: Only by cross-referencing several archives [the historian was able] to [establish] the [document's] [provenance]. || 0 || was the historian able || Only by + Ving 置首 → 主要子句倒裝。
+
+## inv-cond | 條件句倒裝 | Inverted conditionals | C1
+RULE: 正式語體可省略 if 並倒裝：
+Had + S + p.p.（與過去事實相反）／Were + S + to V 或 Were + S…（與現在相反、不太可能）／Should + S + V（萬一）。
+否定一律「不縮寫」：Had it not been for… ／ Were it not for… ／ Should you not wish…（✗ Hadn't it been）。
+MC: ___ the funding been withdrawn, the project would have collapsed. || Had | Should | Were | If || 0 || 與過去事實相反 → Had + S + p.p.
+MC: ___ it not been for the grant, the expedition could never have taken place. || Had | Were | Should | Has || 0 || 過去 → Had it not been for（若不是有…）；現在則用 Were it not for。
+MC: ___ you require further information, please contact the department office. || Should | Had | Were | Would || 0 || Should + S + 原形 =「萬一、如果」，常見於正式書信。
+MC: Were the government ___ interest rates, inflation would likely ease. || to raise | raising | raised | raise || 0 || Were + S + to V 表對未來不太可能情況的假設。
+ERR: [Hadn't] the engineers [detected] the flaw, the bridge [might] have [collapsed]. || 0 || Had the engineers not detected || 倒裝條件句的否定不能縮寫，not 放在主詞之後。
+ERR: [Were] the results [to be] replicated, the theory [will gain] [considerable] credibility. || 2 || would gain || Were…to 是非真實條件，主要子句必須用 would。
+MC: ___ we to abandon the policy now, all previous investment would be wasted. || Were | Had | Should | Did || 0 || Were we to V = If we were to V。
+ERR: Should [the] symptoms [persisting], patients [are advised] to [consult] a physician. || 1 || persist || Should + 主詞 + 原形動詞。
+
+## mixed-cond | 混合條件句 | Mixed conditionals | C1
+RULE: 條件與結果的時間不同。
+過去條件 → 現在結果：If + had p.p., S + would + V（now）。
+現在（恆常）條件 → 過去結果：If + 過去式, S + would have p.p.
+But for / Without + N 也可帶出假設。
+MC: If she had accepted the offer from Stanford, she ___ in California now. || would be living | would have lived | will live | had lived || 0 || 過去沒接受（條件）→ 現在不在加州（結果）：would be living。
+MC: If he were more meticulous, he ___ such a glaring error in last year's report. || would not have made | would not make | had not made | will not have made || 0 || 「他本性不細心」是現在恆常 → 造成「去年」犯錯 → would not have made。
+ERR: If the city [had invested] in flood defences a decade ago, its residents [would not have been] [so] vulnerable [today]. || 1 || would not be || 有 today → 結果在現在：would not be。
+MC: But for the 2008 crisis, the bank ___ the largest lender in Europe today. || might still be | might still have been | had still been | will still be || 0 || But for = 若不是；結果在 today → might still be。
+MC: Had I known the data were unreliable, I ___ them in my thesis, and I wouldn't be rewriting it now. || would never have cited | would never cite | never cited | had never cited || 0 || 過去條件 → 過去結果（引用發生在過去），後半才是現在結果。
+MC: If antibiotics had never been discovered, many of us ___ alive today. || would not be | would not have been | will not be | had not been || 0 || 過去條件 → 現在結果（today）。
+
+## subjunctive | 假設語氣：要求、建議 | Mandative subjunctive | C1
+RULE: insist / demand / recommend / propose / suggest / require / urge / stipulate / request + that + S + (should) + 原形。
+It is essential / vital / imperative / crucial / advisable that + S + 原形。
+否定：that + S + not + 原形；被動：that + S + be + p.p.
+名詞形也適用：the suggestion / recommendation / demand that…
+陷阱：suggest 若表「顯示、暗示」，用直述語氣。
+MC: The board insisted that the CEO ___ immediately. || resign | resigns | resigned | would resign || 0 || insist（要求）that + S + 原形。
+MC: It is imperative that every participant ___ informed of the risks. || be | is | will be | was || 0 || It is imperative that + S + (should) be p.p.
+ERR: The committee [recommended] that the proposal [is] [revised] before [being] resubmitted. || 1 || be || recommend that + S + (should) be + p.p.
+MC: The treaty stipulates that neither party ___ nuclear materials across the border. || transport | transports | transported | will transport || 0 || stipulate that + S + 原形（第三人稱也不加 s）。
+ERR: It is [vital] that the patient [does not] [take] the medication [on] an empty stomach. || 1 || not || 假設語氣否定：that the patient not take…（不用 does not）。
+MC: Her doctor's suggestion was that she ___ a few weeks off work. || take | takes | took | has taken || 0 || 名詞 suggestion that + 原形。
+MC: The latest evidence suggests that the drug ___ more effective in younger patients. || is | be | should be | were || 0 || 陷阱題！這裡 suggest =「顯示、暗示」，不是「建議」，所以用直述語氣 is。
+ERR: The judge [demanded] that the witness [answers] the question [directly] and [without] evasion. || 1 || answer || demand that + S + 原形。
+
+## wish | wish / if only / it's time / would rather | Unreal past | C1
+RULE: wish / if only + 過去式（與現在相反）／ had p.p.（與過去相反）／ would + V（希望他人改變行為，帶抱怨）。
+It's (high / about) time + S + 過去式。
+would rather + S + 過去式（現在、未來）／ had p.p.（過去）。
+as if / as though + 過去式或 had p.p. 表與事實相反。Suppose / Supposing + 過去式表較不可能的假設。
+MC: It's high time the government ___ the housing crisis seriously. || took | takes | take | had taken || 0 || It's high time + S + 過去式。
+MC: I'd rather you ___ the results to anyone until the paper is published. || didn't disclose | don't disclose | not disclose | hadn't disclosed || 0 || would rather + S + 過去式（指現在、未來）。
+MC: If only I ___ the deadline more carefully — I wouldn't be in this mess now. || had checked | checked | would check | have checked || 0 || 後悔過去 → If only + had p.p.
+ERR: She talks about the theory [as if] she [has] [personally] [devised] it. || 1 || had || 她其實沒發明（與過去事實相反）→ as if she had devised it。
+MC: I wish my colleagues ___ interrupting me during presentations; it's infuriating. || would stop | stopped | had stopped | will stop || 0 || wish + S + would 表對他人行為的不滿、希望對方改變。
+ERR: I [would rather] he [has told] me [the truth] [from the outset]. || 1 || had told || 對過去的不滿：would rather + S + had p.p.
+MC: Suppose the experiment ___ — what would you do then? || failed | fails | had failed | would fail || 0 || 後句用 would → Suppose + 過去式（較不可能的假設）。
+
+## cleft | 分裂句與強調句 | Cleft sentences | C1
+RULE: It is / was + 強調部分 + that / who…（強調時間、地點副詞時也用 that，不用 when / where）。
+What + S + V + is / was…（wh-cleft，What 子句視為單數）。
+All (that) + S + V + is / was (to) V。The reason (why)… is that…（不說 is because）。
+It was not until… that…
+MC: It was not until the 1960s ___ the theory gained wide acceptance. || that | when | which | then || 0 || It was not until … that … 固定句型。
+MC: ___ the committee needs is not more data but a clear decision. || What | That | Which | It || 0 || What 引導名詞子句當主詞 = the thing that。
+MC: It is the cumulative effect of small changes ___ determines long-term outcomes. || that | what | where | it || 0 || 強調主詞：It is + N + that + V。
+ERR: [What] [surprised] the researchers [were] the speed [with which] the virus mutated. || 2 || was || What 子句作主詞，補語 the speed 為單數 → was。
+MC: All I did ___ point out an inconsistency in the data. || was | is | did | had || 0 || All I did was (to) V。
+ERR: It was [in] 1953 [when] Watson and Crick [published] their [model] of DNA. || 1 || that || 強調介系詞片語 in 1953 是分裂句，必須用 that。
+MC: The reason the policy failed is ___ it ignored local conditions. || that | because | why | due to || 0 || 正式寫作：The reason… is that…；is because 被視為贅述。
+
+## participle | 分詞構句 | Participle clauses | C1
+RULE: 分詞構句的邏輯主詞必須等於主要子句主詞，否則是「懸垂修飾語」（dangling modifier）。
+Having + p.p. 表先發生；被動：(Having been) + p.p.；否定：Not + Ving。
+主詞不同時保留主詞（獨立分詞構句）：The weather being fine, we…
+with + O + Ving（主動）/ p.p.（被動）表附帶狀況。
+MC: ___ the experiment three times, the team finally obtained consistent results. || Having repeated | Repeated | Having been repeated | Being repeated || 0 || 團隊主動重複、且先發生 → Having repeated。
+MC: ___ in 1891, the bridge remains a landmark of Victorian engineering. || Completed | Completing | Having completed | To complete || 0 || 橋「被」完成 → 過去分詞 Completed。
+ERR: [Walking] into the lab, the [smell] of ammonia [was] [overwhelming]. || 0 || As we walked || 懸垂修飾語：走進實驗室的是人，不是 smell。
+MC: ___ how to respond, the minister declined to comment. || Not knowing | Knowing not | Not known | Having not known || 0 || 分詞否定：not 放在分詞前。
+MC: The weather ___ unusually mild, the expedition set off a week early. || being | was | been | is || 0 || 主詞不同（the weather ≠ the expedition）→ 獨立分詞構句，保留主詞＋being。
+ERR: [Having criticized] by reviewers, the author [revised] the manuscript, [adding] two new [chapters]. || 0 || Having been criticized || 作者是「被」批評 → Having been criticized。
+MC: With interest rates ___, many first-time buyers have been priced out of the market. || rising | risen | to rise | rose || 0 || with + O + Ving（利率主動上升）。
+
+## relative | 進階關係子句 | Advanced relative clauses | C1
+RULE: 介系詞 + which / whom（on which, to whom）；whereby =「藉此」。
+數量詞 + of whom / which（most of whom, many of which）。
+非限定（有逗號）不可用 that；整句當先行詞用 which。
+插入語（I think / they believed）不影響關係代名詞的格：who 當主詞。
+what = the thing that（自帶先行詞）。
+MC: The study involved 300 participants, most of ___ were under thirty. || whom | them | who | which || 0 || 數量詞 + of whom（指人，受格）。用 them 會變成兩個句子沒有連接詞。
+MC: The agreement established a mechanism ___ disputes could be resolved without litigation. || whereby | whereas | which | what || 0 || whereby = by which（藉此機制）。
+ERR: The Amazon, [that] [spans] nine countries, [is] [home to] an estimated 10% of known species. || 0 || which || 非限定關係子句（逗號）不可用 that。
+MC: This is the theory ___ the entire field has been built. || on which | which | where | on that || 0 || build on the theory → on which；介系詞後不可接 that。
+ERR: The scientist [whom] the committee believed [was] responsible [for] the breach [resigned]. || 0 || who || the committee believed 是插入語；關係代名詞當 was 的主詞 → who。
+MC: She gave a reason for her absence, ___ nobody believed. || which | that | what | who || 0 || 非限定子句修飾 a reason → which。
+MC: The novel explores ___ it means to belong to two cultures at once. || what | which | that | how || 0 || what it means to… = 「…意味著什麼」。
+ERR: The archive contains letters, [many of which] [has never] been [published] [in full]. || 1 || have never || many of which 指 letters（複數）→ have。
+
+## passive-report | 被動與報導動詞 | Passive & reporting verbs | C1
+RULE: It is said / believed / thought / reported that…
+S + is said + to V（同時）／ to have p.p.（較早發生）／ to be Ving（進行中）。
+have / get + O + p.p.（使役被動）；need + Ving = need to be p.p.
+被動不定詞 to be p.p.、被動動名詞 being p.p.
+MC: The painting is believed ___ in the 16th century. || to have been created | to create | to be creating | having been created || 0 || 「創作」早於「相信」且為被動 → to have been created。
+MC: The suspect is thought ___ the country last night. || to have left | to leave | leaving | having left || 0 || last night 早於現在的 is thought → to have left。
+MC: Many species are known ___ extinct before they were ever described by science. || to have become | to become | becoming | have become || 0 || 過去發生的事 → to have become。
+ERR: The minister is [reported] [to resign] [yesterday] [after] the scandal broke. || 1 || to have resigned || yesterday 表較早發生 → 完成式不定詞。
+MC: The roof needs ___ before winter. || repairing | to repair | repair | repaired || 0 || need + Ving 帶被動意義 = needs to be repaired。
+ERR: Nobody likes [being] [criticize] in [public], [especially] by colleagues. || 1 || criticized || 被動動名詞：being + p.p.
+MC: It ___ that the virus originated in bats, though this remains unproven. || has been suggested | has suggested | is suggesting | suggested || 0 || It 為虛主詞，「被提出」→ 被動。
+MC: She had her thesis ___ by a professional editor before submission. || proofread | proofreading | to proofread | being proofread || 0 || have + O + p.p.（請人做）；proofread 的過去分詞仍是 proofread。
+
+## modal-past | 過去推測與情態動詞 | Past modals | C1
+RULE: must have p.p.（一定是）；can't / couldn't have p.p.（不可能，否定推測不用 mustn't have）。
+may / might / could have p.p.（可能）；should have p.p.（本該卻沒做）。
+needn't have p.p.（做了，但其實不必）vs didn't need to V（不必做，通常也沒做）。
+MC: The lights are off and nobody answers the door; they ___ out. || must have gone | can't have gone | should have gone | needn't have gone || 0 || 有證據的肯定推測 → must have p.p.
+MC: You ___ brought an umbrella — it didn't rain at all. || needn't have | mustn't have | couldn't have | wouldn't have || 0 || 帶了但沒必要 → needn't have brought。
+MC: He ___ the email; it's still marked as unread. || can't have read | mustn't have read | needn't have read | shouldn't have read || 0 || 否定推測用 can't / couldn't have，不用 mustn't have。
+ERR: The ancient city [must] [be] [abandoned] suddenly, as meals were left [half-eaten]. || 1 || have been || 對過去的推測 → must have been abandoned。
+MC: The accident ___ avoided if the warnings had been heeded. || could have been | must have been | needn't have been | can't have been || 0 || 與過去相反的可能性 → could have been。
+MC: We ___ book a table — the restaurant was almost empty, so we just walked in. || didn't need to | needn't have | mustn't | shouldn't have || 0 || 沒訂、也不必訂 → didn't need to；needn't have booked 表示「訂了但其實不必」。
+ERR: You [should] [have told] me you were vegetarian — I [would] [cook] something else. || 3 || have cooked || 與過去相反的結果 → would have cooked。
+
+## ellipsis | 省略與替代 | Ellipsis & substitution | C2
+RULE: so + 助動詞 + S（也是）／ neither / nor + 助動詞 + S（也不）。
+do so 替代動詞片語；so / not 替代子句（I think so / I hope not / I'm afraid not）。
+比較句可省略並倒裝：than did the men（正式）。
+MC: The first study found no effect, and ___ the second. || neither did | so did | nor didn't | either did || 0 || 否定的附和 → neither / nor + 助動詞 + S（nor 後不再加 not）。
+MC: "Will the results be published this year?" "I hope ___." || not | no | don't | not so || 0 || I hope not = I hope they won't be published。
+MC: The professor asked us to revise our drafts, and we promptly ___. || did so | did it so | so did | made so || 0 || do so 替代前面的動詞片語 revise our drafts。
+ERR: She has visited Kyoto twice, and [so] [does] her brother, [who] [lives] in Osaka. || 1 || has || 附和要跟前句助動詞一致：has visited → so has her brother。
+MC: Women in the survey reported higher stress levels than ___ men. || did | were | had | do || 0 || 比較省略並倒裝：than did men = than men did。
+MC: "Is the treatment covered by insurance?" "I'm afraid ___." || not | no | don't | so not || 0 || I'm afraid not = 恐怕沒有。
+ERR: He promised to finish the analysis by Friday, but he [has not] [done] [yet], [and] the deadline has passed. || 1 || done so || done 需要受詞；用 done so 替代 finish the analysis。
+
+## agreement | 主謂一致陷阱 | Subject–verb agreement | C1
+RULE: The number of + 複數 N → 單數動詞；A number of → 複數動詞。
+neither…nor / either…or → 動詞跟最近的主詞。
+one of the + 複數 N + who / that → 複數動詞（先行詞是複數名詞）。
+data / criteria / phenomena 為複數；along with / as well as / together with 不影響主詞數。
+Every one / each → 單數。
+MC: The number of applicants ___ risen sharply since 2020. || has | have | are | were || 0 || The number of… 主詞是 number → 單數。
+MC: Neither the director nor the board members ___ aware of the leak. || were | was | is | has been || 0 || 就近原則：board members（複數）→ were。
+MC: She is one of the few researchers who ___ challenged the orthodox view. || have | has | is | was || 0 || who 的先行詞是 researchers（複數）。
+ERR: The criteria for admission [has] [been] [revised] [twice] since 2015. || 0 || have || criteria 是 criterion 的複數。
+ERR: The professor, along with her graduate students, [are] [currently] [conducting] fieldwork [in] Patagonia. || 0 || is || along with 為插入成分，主詞仍是 The professor。
+MC: Every one of the samples ___ contaminated. || was | were | have been | are || 0 || Every one 為單數。
+MC: The phenomena described in the paper ___ not been observed before. || have | has | is | was || 0 || phenomena 是 phenomenon 的複數。
+ERR: What the data [show] [are] [that] the policy [has failed]. || 1 || is || What 子句當主詞 → 單數 is。
+
+## parallel | 平行結構與比較對象 | Parallelism | C1
+RULE: 對等連接詞、相關連接詞（not only…but also / either…or / both…and / rather than）兩邊結構必須一致。
+比較時比較對象要一致：the climate of A … than that of B；the salaries of X … than those of Y。
+ERR: The policy aims [to reduce] emissions, [promoting] renewables, and [to create] [green] jobs. || 1 || to promote || 三個並列項目都要是 to V。
+ERR: The [climate] of Seattle [is] [considerably] milder than [Chicago]. || 3 || that of Chicago || 比較的是「氣候」與「氣候」→ that of Chicago。
+MC: The candidate was praised not only for her expertise but also ___. || for her integrity | her integrity | because of integrity | she was honest || 0 || not only for… but also for… 結構對稱。
+ERR: The course teaches students [how to] analyse data, [write] reports, and [presenting] their [findings]. || 2 || present || 並列的原形動詞：analyse, write, and present。
+MC: She would rather resign ___ compromise her principles. || than | than to | rather than to | instead of || 0 || would rather V than V。
+ERR: The [salaries] of doctors [in] the region [are] far higher than [teachers]. || 3 || those of teachers || 薪水比薪水 → those of teachers。
+MC: Either you submit the revised draft by Monday ___ the editor will withdraw the offer. || or | nor | and | otherwise || 0 || Either … or …
+
+## articles | 冠詞與可數性（進階） | Articles & countability | C1
+RULE: 抽象名詞泛指不加冠詞（Research shows…）；特指時加 the（the research of the 1990s）。
+不可數：evidence, advice, research, information, equipment, feedback, progress。
+a + 抽象名詞 + 修飾語可加 a：a knowledge of Latin、a deep understanding。
+the + 形容詞 = 族群（the poor）；the + 單數可數名詞 = 物種總稱（The tiger is endangered.）。
+ERR: There is [an] [increasing] [evidence] that sleep [affects] memory consolidation. || 0 || (刪去 an) || evidence 不可數，不可加 an：There is increasing evidence…
+MC: She has ___ of medieval Latin that impresses even specialists. || a knowledge | knowledge | the knowledges | knowledges || 0 || knowledge 通常不可數，但「a knowledge of + 領域」可加 a。
+ERR: The committee offered [us] [some] [useful] [advices] on the grant application. || 3 || advice || advice 不可數。
+MC: ___ is often described as the most adaptable of all big cats. || The leopard | Leopard | The leopards | A leopards || 0 || the + 單數名詞 表整個物種。
+MC: The new tax will hit ___ hardest. || the poor | poor | the poors | poor people's || 0 || the + 形容詞 = 族群（複數意義，不加 s）。
+ERR: Researchers [have] made [considerable] [progresses] [in] mapping the genome. || 2 || progress || progress 不可數。
+MC: ___ of the 1990s laid the groundwork for modern gene therapy. || The research | Research | A research | Researches || 0 || 特指「1990 年代的研究」→ the research。
+
+## fronting | 前置與讓步倒裝 | Fronting & concessive inversion | C2
+RULE: 形容詞 / 副詞 / 動詞 + as / though + S + V 表讓步：Strange as it may seem… ／ Try as he might… ／ Much as I admire her…
+地點副詞片語前置 → 主詞與動詞倒裝：On the hill stood a castle.
+So + adj + be + S + that…；Such + be + N + that…
+MC: ___ as it may seem, the hypothesis was confirmed. || Strange | Strangely | Stranger | How strange || 0 || 形容詞 + as + S + V（雖然…）。seem 後接形容詞。
+MC: Try as she ___, she could not replicate the results. || might | tried | did | will || 0 || 固定句型 Try as S might =「無論怎麼努力」。
+MC: So severe ___ that the town had to be evacuated. || was the flooding | the flooding was | did the flooding | the flooding were || 0 || So + adj 置首 → be 動詞倒裝。
+MC: Much ___ her work, I cannot endorse her conclusions. || as I admire | I admire | though admire | as admiring || 0 || Much as I admire… = Although I admire… very much。
+ERR: [Such] [was] the [demand] for tickets [what] the website crashed. || 3 || that || Such was N that…
+MC: On the summit of the hill ___ the ruins of a medieval monastery. || stand | stands | standing | do stand || 0 || 地點片語前置 → 倒裝；真主詞 the ruins 為複數 → stand。雙重陷阱。
+ERR: Brilliant [though] [was] the proposal, it was rejected [on] financial [grounds]. || 1 || the proposal was || 讓步倒裝只移動形容詞：Brilliant though the proposal was。
+
+## conjunctions | 進階連接詞 | Advanced connectors | C2
+RULE: lest + S + (should) 原形（以免）；albeit + 形 / 副 / 片語（雖然，不接完整子句）。
+notwithstanding（儘管）可置於名詞前或後；insofar as（就…而言）；inasmuch as（因為、就…來說）。
+whereas（對比）；provided / providing (that)（只要；條件子句用現在式表未來）。
+hence + 名詞片語（無需動詞）；now that（既然）。
+MC: She spoke quietly ___ she wake the sleeping patients. || lest | unless | in case of | so that || 0 || lest + S + (should) 原形 = 以免。
+MC: The results were encouraging, ___ preliminary. || albeit | although it | despite | notwithstanding || 0 || albeit + 形容詞（雖然只是初步的）。
+MC: The project went ahead, ___ objections from local residents. || notwithstanding | albeit | nevertheless | although || 0 || notwithstanding + 名詞 = 儘管。
+ERR: The theory is useful [insofar] [that] it [explains] [the] anomaly. || 1 || as || 固定搭配 insofar as。
+MC: The company has cut its workforce by 30%; ___ the drop in morale. || hence | thus | therefore | so || 0 || hence 可直接接名詞片語（因此有…）。
+ERR: You may borrow the equipment [provided that] you [will return] it [by] Friday [in] working order. || 1 || return || 條件子句以現在式表未來。
+MC: ___ the evidence is overwhelming, the defence has changed its strategy. || Now that | Lest | Albeit | Whereas || 0 || Now that = 既然。
+MC: Some species thrive in polluted water, ___ others die within days. || whereas | whereby | lest | hence || 0 || whereas 表對比。
+
+## gerund-inf | 動名詞 vs 不定詞（語意改變） | Gerund vs infinitive | C1
+RULE: 語意改變：remember / forget + Ving（記得做過）vs to V（記得要去做）；regret + to V（遺憾要告知）vs Ving（後悔做過）。
+stop to V（停下來去做）vs stop Ving（停止做）；try to V（努力設法）vs try Ving（試試看）；go on to V（接著做另一件事）vs go on Ving（繼續同一件事）；mean to V（打算）vs mean Ving（意味著）。
+to 為介系詞：object to / be committed to / look forward to / be used to + Ving。
+MC: I regret ___ you that your application has been unsuccessful. || to inform | informing | to have informed | inform || 0 || regret to inform = 很遺憾要通知（正式書信）。
+MC: After graduating in law, he went on ___ a successful novelist. || to become | becoming | become | to becoming || 0 || go on to V = 接著轉而做另一件事。
+MC: The company is committed to ___ its carbon emissions by 2030. || halving | halve | have halved | halved || 0 || be committed to + Ving（to 是介系詞）。
+ERR: Many residents object [to] [build] a new airport [so close] [to] the city. || 1 || building || object to + Ving。
+MC: I tried ___ the window, but it was painted shut. || to open | opening | open | opened || 0 || try to V = 努力設法（但失敗）。
+MC: Accepting the job would mean ___ to another city. || moving | to move | move | moved || 0 || mean + Ving = 意味著。
+ERR: I distinctly remember [to lock] the door, so someone [must] [have] [forced] it open. || 0 || locking || 記得「做過」→ remember + Ving。
+MC: She stopped ___ the map because she realised they were lost. || to check | checking | check | to checking || 0 || stop to V = 停下（手邊的事）去查看。
+
+## tense-nuance | 時態細節 | Tense & aspect nuance | C2
+RULE: 未來完成（進行）：by + 未來時間。過去完成進行：到過去某時間點為止持續中。
+was / were to have p.p. = 原定要…但沒實現。
+已逝之人或明確過去時間 → 過去式，不用現在完成式。
+This is the first time + 現在完成式；by the time + 現在式（指未來）。
+MC: By the time the report is published, the team ___ on it for three years. || will have been working | will be working | has been working | had worked || 0 || 到未來某點為止持續 → 未來完成進行式。
+MC: The ceremony ___ held last May, but it was postponed because of the strike. || was to have been | has been | would have | is to be || 0 || was to have been p.p. = 原定要舉行但沒有實現。
+ERR: This is the first time I [am visiting] [a] research station [in] [Antarctica]. || 0 || have visited || This is the first time + 現在完成式。
+MC: When I arrived, the participants were exhausted; they ___ for over six hours. || had been working | have been working | were working | worked || 0 || 到過去某時間點前持續 → 過去完成進行式。
+ERR: Shakespeare [has written] [more than] thirty plays [during] his [lifetime]. || 0 || wrote || 已逝之人的生平 → 過去式。
+MC: I ___ the article by the time you get home, so we can discuss it then. || will have finished | will finish | have finished | finish || 0 || by the time + 現在式（未來）→ 主要子句用未來完成式。
+MC: The company ___ three CEOs since 2019. || has had | had | has | was having || 0 || since → 現在完成式。
+
+## comparison | 進階比較句 | Advanced comparison | C2
+RULE: The + 比較級…, the + 比較級…；not so much A as B（與其說 A 不如說 B）。
+倍數：three times the size of / three times as big as。
+兩者之間用比較級（the more persuasive of the two）。
+none the + 比較級（並沒有因此更…）；nothing like / nowhere near as…as（遠不如）。
+MC: The more complex the model, ___ to interpret. || the harder it is | it is harder | the harder is it | harder it is || 0 || The + 比較級…, the + 比較級 + S + V。
+MC: Her success owes not so much to talent ___ to sheer persistence. || as | than | but | like || 0 || not so much A as B。
+MC: The new building is ___ the old one. || three times the size of | three times bigger size than | three size times of | as three times big as || 0 || 倍數 + the + 名詞 + of。
+ERR: Of the two proposals, the second is [the most] [persuasive], [since] it [addresses] costs. || 0 || the more || 兩者比較用 the + 比較級。
+MC: I was none ___ for the experience. || the worse | worse | the worst | the bad || 0 || none the worse for = 並未因…而變糟。
+MC: The original film is nothing ___ as frightening as the novel. || like | near | close | more || 0 || nothing like as…as = 遠不如（亦可說 nowhere near as）。
+
+## hedging | 學術語氣：模糊限制語 | Hedging in academic writing | C2
+RULE: 學術寫作避免絕對化：用 may / might / could、appear / seem to、tend to、suggest / indicate（不用 prove）、it is likely that、arguably、to some extent。
+也要避免口語：kind of, a lot of, really, stuff。
+MC: Which sentence is most appropriate for an academic conclusion? || These findings suggest that sleep deprivation may impair working memory. | These findings prove that sleep deprivation destroys memory. | Sleep deprivation obviously ruins your memory. | Everybody knows sleep deprivation impairs memory. || 0 || suggest + may = 謹慎的學術語氣；prove / obviously / everybody knows 都太絕對。
+MC: The data ___ a link between screen time and anxiety, though causation has not been established. || appear to indicate | prove | definitely show | make clear || 0 || 後半句說因果尚未確立 → 前半必須保留：appear to indicate。
+MC: Which is the best academic rewrite of "Lots of people think the policy is bad"? || The policy has been widely criticized. | Lots of people reckon the policy is bad. | The policy is bad, as everyone thinks. | People are like, the policy is bad. || 0 || 被動 + widely criticized：客觀、正式。
+MC: ___, the decline in bee populations is attributable to multiple interacting factors. || In all likelihood | No doubt about it | For sure | Totally || 0 || In all likelihood = 很可能（正式的保留語氣）。
+MC: The results ___ be interpreted with caution, given the small sample size. || should | must surely | will | can't || 0 || 建議性語氣 should be interpreted with caution 是學術慣用語。
+
+## nominalization | 名詞化與學術句式 | Nominalization | C2
+RULE: 學術寫作常把動詞、形容詞轉成名詞，使句子更精簡、客觀：
+Because prices rose sharply… → The sharp rise in prices…
+The government decided to… → The government's decision to…
+important → importance；analyse → analysis。
+MC: Choose the most academic rewrite of "Because the population grew rapidly, the city needed more water." || The rapid growth of the population increased the city's demand for water. | Because the population grew really fast, the city needed lots more water. | The population was growing rapidly, so the city needs water. | The population's growth rapid caused the city's water need. || 0 || 名詞化 the rapid growth of… + demand for…
+MC: The ___ of the new regulations led to a sharp drop in emissions. || introduction | introduce | introducing of | introduced || 0 || the + 名詞 + of。
+MC: There has been a significant ___ in public trust over the past decade. || decline | declining | declined | declines || 0 || a significant decline in…（名詞）。
+ERR: The [failure] of the government [to address] the crisis [resulted] [to] widespread protests. || 3 || in || result in（導致）；result from（起因於）。
+MC: Choose the most concise academic version. || The analysis revealed a correlation between income and longevity. | When we analysed the data, we found out that income and how long people live are connected. | The analysis was done and it showed income and longevity have correlation. | We did analysing and income correlated with longevity was found. || 0 || 名詞化 + 精準動詞 revealed。
