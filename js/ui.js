@@ -30,6 +30,8 @@ const P = {
   sword: 'M14.5 3H21v6.5L9 21.5 2.5 15zM5 19l-2 2m4-6 3 3',
   undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
   calendar: 'M4 6h16v15H4zM4 10h16M8 3v4m8-4v4',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  gauge: 'M12 14l4-5M3.5 18a9.5 9.5 0 1 1 17 0',
 };
 export const Icon = ({ n, fill }) => html`<svg viewBox="0 0 24 24" fill=${fill ? 'currentColor' : 'none'} stroke=${fill ? 'none' : 'currentColor'} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P[n]} /></svg>`;
 

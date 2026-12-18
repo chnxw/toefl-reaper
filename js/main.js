@@ -5,8 +5,10 @@ import { Icon } from './ui.js';
 import { nav, tab, go } from './nav.js';
 import { Home } from './screens/home.js';
 import { ModuleHub, Lesson, Sift, Browse } from './screens/module.js';
+import { WordList } from './screens/wordlist.js';
 import { Study } from './screens/study.js';
 import { GamesHub, Game } from './screens/games.js';
+import { LevelTest } from './screens/level.js';
 import { Stats } from './screens/stats.js';
 import { Settings } from './screens/settings.js';
 import { startReminderLoop } from './remind.js';
@@ -17,7 +19,7 @@ const TABS = [
   { s: 'stats', label: '戰績', icon: 'stats' },
   { s: 'settings', label: '設定', icon: 'gear' },
 ];
-const FULL = new Set(['study', 'game', 'sift']);
+const FULL = new Set(['study', 'game', 'sift', 'level']);
 
 function App() {
   const [, setN] = useState(0);
@@ -43,8 +45,10 @@ function App() {
     case 'lesson': screen = html`<${Lesson} topic=${r.topic} kind=${r.kind}/>`; break;
     case 'sift': screen = html`<${Sift} mod=${r.mod}/>`; break;
     case 'browse': screen = html`<${Browse} mod=${r.mod}/>`; break;
+    case 'az': screen = html`<${WordList} key=${r.key} mod=${r.mod || 'w'}/>`; break;
     case 'study': screen = html`<${Study} key=${r.key} route=${r}/>`; break;
     case 'game': screen = html`<${Game} key=${r.key} id=${r.id} route=${r}/>`; break;
+    case 'level': screen = html`<${LevelTest} key=${r.key}/>`; break;
     default: screen = html`<${Home}/>`;
   }
   const root = nav.root();
@@ -65,6 +69,7 @@ async function boot() {
   const h = location.hash.slice(1);
   if (h === 'games' || h === 'stats' || h === 'settings') tab(h);
   else if (h === 'study') go({ s: 'study', mod: 'mix' });
+  else if (h === 'words') go({ s: 'az', mod: 'w' });
   const root = document.getElementById('app');
   root.textContent = '';
   render(html`<${App}/>`, root);

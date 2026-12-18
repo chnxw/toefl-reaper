@@ -1,7 +1,7 @@
 // App state: SRS cards, daily log, XP, records, settings.
 // Saved on this device (IndexedDB, falling back to localStorage) and, inside Claude,
 // also to the viewer's private cloud store so progress follows them across devices.
-import { studyDay, addDays, DAY } from './lib.js';
+import { studyDay, addDays, dayDiff, DAY } from './lib.js';
 import { unpack, pack, rate, NEW, LEARN, REVIEW, RELEARN, KILLED } from './fsrs.js';
 
 export const MODS = ['w', 'p', 'g', 's'];
@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS = {
   retention: 0.9, goal: 400,
   decks: { c1: true, c2: true, toefl: true, gre: true },
   order: 'freq', voice: 'en-US', rate: 0.95, sound: true, haptics: true,
-  prod: true, autoSpeak: true, remind: ['08:30', '21:30'], examDate: '', _t: 0,
+  prod: true, autoSpeak: true, remind: ['08:30', '21:30'], examDate: '', freeze: true, _t: 0,
 };
 
 const fresh = () => ({
@@ -307,7 +307,12 @@ export function nextDueTime(mod) {
   return t;
 }
 export const newLimit = mod => ({ w: S.settings.newW, p: S.settings.newP, g: S.settings.newG, s: S.settings.newS })[mod];
-export function newLeft(mod) { rollDay(); return Math.max(0, newLimit(mod) - (S.newDay[mod] || 0)); }
+/** Days from today's study day to the exam (0 = exam day), or null when no date is set. */
+export function examLeft() { return S.settings.examDate ? dayDiff(studyDay(), S.settings.examDate) : null; }
+export const FINAL_WEEK = 7;
+/** In the last week before the exam no new cards come in: only reviews. */
+export function examFrozen() { const l = examLeft(); return S.settings.freeze !== false && l !== null && l >= 0 && l <= FINAL_WEEK; }
+export function newLeft(mod) { rollDay(); if (examFrozen()) return 0; return Math.max(0, newLimit(mod) - (S.newDay[mod] || 0)); }
 export function modStats(mod, now = Date.now()) {
   let due = 0, learning = 0, review = 0, mature = 0, killed = 0, lapses = 0;
   for (const [id, a] of Object.entries(S.cards)) {
