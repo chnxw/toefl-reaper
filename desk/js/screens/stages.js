@@ -9,7 +9,7 @@ import { topicById } from '../playbook.js';
 import { STAGES } from '../mission.js';
 import { STAGES as NOISE } from '../noise.js';
 import { sfx, mmss, align, mentions, norm, studyDay } from '../lib.js';
-import { Icon, Ring, Kbd, Spinner, toast, useKeys, useCountdown } from '../ui.js';
+import { Icon, Ring, Kbd, Seg, Spinner, toast, useKeys, useCountdown } from '../ui.js';
 import { answerMode } from './drill.js';
 
 /* ======================= 1. Box breathing ======================= */
@@ -236,11 +236,15 @@ export function ReadAloud({ minutes = 8, onDone, onSkip }) {
     ' ': e => {
       if (e.repeat || part !== 'read' || !p || mic.current) return;
       mic.current = voice.listen({ onText: setLive });
-      if (!mic.current) toast('這個視窗不能語音辨識：直接大聲讀就好。');
+      if (!mic.current) toast(voice.whyNot() + ' 直接大聲讀就好。');
     },
     'up:Space': () => {
       const m = mic.current; if (!m) return; mic.current = null;
-      m.stop().then(t => { setLive(''); if (t) setCheck(align(p.text.replace(/\n+/g, ' '), t)); });
+      m.stop().then(t => {
+        setLive('');
+        if (t) return setCheck(align(p.text.replace(/\n+/g, ' '), t));
+        const why = voice.missText(m.info()); if (why) toast(why);
+      });
     },
   }, [part, p]);
   if (!p) return html`<div class="card center"><${Spinner} label="準備今天的朗讀文章…"/></div>`;
@@ -269,7 +273,8 @@ function Repeat({ onDone, onSkip }) {
   const [said, setSaid] = useState('');
   const [scores, setScores] = useState([]);
   const mic = useRef(null);
-  const mode = answerMode();
+  const [selfCheck, setSelfCheck] = useState(false); // the microphone failed: compare by ear instead
+  const mode = selfCheck ? 'say' : answerMode();
   useEffect(() => { C.repeatSet().then(setSet); return () => voice.hush(); }, []);
   async function play(n) {
     setI(n); setSaid(''); setPhase('play');
@@ -293,12 +298,20 @@ function Repeat({ onDone, onSkip }) {
       if (phase === 'show') return next();
       if (phase === 'wait' && mode === 'ptt' && !mic.current) {
         mic.current = voice.listen({ onText: setSaid });
-        if (mic.current) setPhase('rec');
-        return;
+        if (mic.current) return setPhase('rec');
+        toast(voice.whyNot() + ' 這句改成自己對照。');
       }
       if (phase === 'wait') { setPhase('show'); voice.speak(set.sentences[i], { who: 'teacher' }); }
     },
-    'up:Space': () => { const m = mic.current; if (!m) return; mic.current = null; m.stop().then(score); },
+    'up:Space': () => {
+      const m = mic.current; if (!m) return; mic.current = null;
+      m.stop().then(t => {
+        const inf = m.info(), why = !t && voice.missText(inf);
+        if (why && voice.hardFail(inf)) { toast(why + ' 改成自己對照。'); setSelfCheck(true); setPhase('show'); voice.speak(set.sentences[i], { who: 'teacher' }); return; }
+        if (why) { toast(why); setSaid(''); setPhase('wait'); return; }
+        score(t);
+      });
+    },
     f: () => { if (phase === 'show' && mode !== 'ptt') { setScores(s => { const c = s.slice(); c[i] = 0; return c; }); next(); } },
   }, [phase, i, set]);
   if (!set) return html`<div class="card center"><${Spinner} label="準備 Listen and Repeat…"/></div>`;
@@ -330,11 +343,18 @@ export function Feynman({ topic, onDone, onSkip }) {
   const [ticks, setTicks] = useState({});
   const [rec, setRec] = useState(false);
   const mic = useRef(null);
+  const lang = store.settings().feynLang === 'zh' ? 'zh' : 'en';
   function toggleMic() {
-    if (mic.current) { const m = mic.current; mic.current = null; setRec(false); m.stop(); return; }
+    if (mic.current) {
+      const m = mic.current; mic.current = null; setRec(false);
+      m.stop().then(t => { const why = !t && voice.missText(m.info()); if (why) toast(why); });
+      return;
+    }
     const base = text ? text.trim() + ' ' : '';
-    mic.current = voice.listen({ onText: s => { setText(base + s); store.setDraft(key, base + s); }, onEnd: () => { mic.current = null; setRec(false); } });
-    if (mic.current) setRec(true); else toast('這個視窗不能語音辨識：用打字，或在 Claude 主視窗開。');
+    const h = voice.listen({ lang, onText: s => { setText(base + s); store.setDraft(key, base + s); },
+      onEnd: (t, r) => { if (mic.current === h) { mic.current = null; setRec(false); if (!t && r !== 'stopped') toast(voice.missText(h.info())); } } });
+    mic.current = h;
+    if (h) setRec(true); else toast(voice.whyNot(lang) + ' 先用打字。');
   }
   async function submit() {
     if (mic.current) { await mic.current.stop(); mic.current = null; setRec(false); }
@@ -366,8 +386,11 @@ export function Feynman({ topic, onDone, onSkip }) {
     <p>像特工出任務前複述任務：這個題型考什麼？你的作答流程是什麼？最容易掉進哪個陷阱？中文或英文都可以；用英文講，就同時多了一次輸出。</p>
     <div class="feyn-input">
       <textarea id="feyn-text" rows="8" value=${text} onInput=${e => { setText(e.target.value); store.setDraft(key, e.target.value); }} placeholder="開始講……"></textarea>
-      ${voice.canListen() && html`<button class=${'btn mic' + (rec ? ' rec' : '')} onClick=${toggleMic}><${Icon} n="mic"/> ${rec ? '停止' : '用說的'}</button>`}
+      ${voice.canListen(lang) && html`<button class=${'btn mic' + (rec ? ' rec' : '')} onClick=${toggleMic}><${Icon} n="mic"/> ${rec ? '停止' : '用說的'}</button>`}
     </div>
+    ${(voice.canListen('en') || voice.canListen('zh')) ? html`<div class="row gap"><${Seg} label="用說的時候講" value=${lang} onChange=${v => { if (!rec) store.setSettings({ feynLang: v }); }} options=${[['en', '英文'], ['zh', '中文']]}/>
+      <span class="small mute">語音辨識只聽一種語言：選你要講的那種。</span></div>`
+      : html`<p class="small mute">想用說的：${voice.osDictation()}</p>`}
     <div class="row gap"><button class="btn primary" disabled=${busy || !text.trim()} onClick=${submit}>${busy ? '外師在聽…' : ai.aiOn() ? '交給外師檢查' : '對照關鍵點'}</button>${onSkip && html`<button class="btn ghost" onClick=${onSkip}>跳過</button>`}</div>
   </section>`;
 }

@@ -40,7 +40,7 @@ function App() {
   const [, bump] = useState(0);
   useEffect(() => {
     const re = () => bump(x => x + 1);
-    const offs = [store.subscribe(re), ai.onStatus(re), desk.onChange(re)];
+    const offs = [store.subscribe(re), ai.onStatus(re), desk.onChange(re), voice.onListenChange(re)];
     const onHash = () => setRoute(r => (r.id === fromHash() ? r : { id: fromHash(), params: {}, n: r.n + 1 }));
     addEventListener('hashchange', onHash);
     return () => { offs.forEach(f => f()); removeEventListener('hashchange', onHash); };

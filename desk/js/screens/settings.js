@@ -1,6 +1,6 @@
 // Settings: the fixed times and the desktop app, the day's dose, the drill, noise, voices, the AI
 // instructor, and the record (backup, wipe).
-import { html, useState, useEffect } from '../../vendor/preact-htm.js';
+import { html, useState, useEffect, useRef } from '../../vendor/preact-htm.js';
 import * as store from '../store.js';
 import * as ai from '../ai.js';
 import * as voice from '../voice.js';
@@ -70,8 +70,8 @@ function DrillCard() {
   const st = store.settings();
   return html`<section class="card">
     <h2><${Icon} n="bolt"/> Pattern Drill</h2>
-    <${Field} label="作答方式" hint=${voice.canListen() ? '這個視窗可以語音辨識。' : '這個視窗不能語音辨識（桌面 App 視窗、Safari 都不行；Claude 主視窗或 Chrome 可以）。'}>
-      <${Seg} label="作答方式" value=${st.answer} onChange=${v => store.setSettings({ answer: v })} options=${[['auto', '自動'], ['ptt', '按住說'], ['say', '說出口＋自評'], ['type', '打字']]}/></${Field}>
+    <${Field} label="作答方式" hint=${voice.canListen() ? '這個視窗可以語音辨識（英文）。「自動」會用按住說。' : '這個視窗不能語音辨識，「自動」會用說出口＋自評。細節看「麥克風測試」。'}>
+      <${Seg} label="作答方式" value=${st.answer} onChange=${v => store.setSettings({ answer: v })} options=${[['auto', '自動'], ['ptt', '按住說'], ['say', '說出口＋自評'], ['type', '打字／聽寫']]}/></${Field}>
     <${Field} label=${`開口時限 ${sec(st.limit)} 秒`} hint="FSI 的 3 秒規則：想太久就是在翻譯。">
       <input type="range" min="1500" max="6000" step="250" value=${st.limit} onInput=${e => store.setSettings({ limit: +e.target.value })} aria-label="開口時限"/></${Field}>
     <${Field} label="自動加快" hint="連續 3 天 90% 以上準時答對，時限自動減 0.25 秒。"><${Switch} label="自動加快" checked=${st.autoTempo} onChange=${v => store.setSettings({ autoTempo: v })}/></${Field}>
@@ -84,12 +84,72 @@ function DrillCard() {
   </section>`;
 }
 
+const PERM_ZH = { granted: '已允許', prompt: '還沒問過（第一次試講時會問）', denied: '已拒絕' };
+function MicCard() {
+  const s = voice.listenStatus();
+  const [perm, setPerm] = useState(null);
+  const [ph, setPh] = useState('idle'); // idle | starting | listening
+  const [heard, setHeard] = useState('');
+  const [msg, setMsg] = useState('');
+  const h = useRef(null);
+  useEffect(() => { voice.permState().then(setPerm); }, [s.dict, s.last.at]);
+  useEffect(() => () => { h.current?.stop(); }, []);
+  function test() {
+    if (h.current) {
+      const m = h.current; h.current = null; setPh('idle');
+      m.stop().then(t => { setHeard(t); setMsg(t ? '聽到了：語音辨識可以用。' : voice.missText(m.info()) || '麥克風有開，但沒聽出英文：靠近一點、說慢一點再試。'); });
+      return;
+    }
+    voice.resetListen(); setHeard(''); setMsg('');
+    const x = voice.listen({ lang: 'en', onText: setHeard, onListening: () => setPh('listening'),
+      onEnd: (t, r) => { if (h.current === x) { h.current = null; setPh('idle'); if (!t && r !== 'stopped') setMsg(voice.missText(x.info())); } } });
+    if (!x) { setMsg(voice.whyNot()); return; }
+    h.current = x; setPh('starting');
+  }
+  const why = s.kind ? '' : voice.whyNot();
+  let last = s.last.at ? (s.last.reason && s.last.reason !== 'stopped' ? voice.reasonText(s.last.reason) : s.last.heard ? '麥克風有打開。' : '') : '';
+  if (last === why) last = '';
+  const note = msg && msg !== why && msg !== last ? msg : '';
+  return html`<section class="card mictest">
+    <h2><${Icon} n="mic"/> 麥克風測試</h2>
+    <dl>
+      <dt>這個視窗</dt><dd>${s.app ? '桌面 App 視窗' : s.framed ? 'Claude 裡的頁面' : '直接開的網頁'}</dd>
+      <dt>語音辨識</dt><dd class=${s.kind ? 'ok' : 'bad'}>${s.kind === 'claude' ? '可以（Claude 語音輸入，聽英文）' : s.kind === 'browser' ? '可以（瀏覽器內建，聽英文）' : s.dict === 'pending' ? '連接中…' : '不能用'}</dd>
+      ${perm && html`<dt>麥克風授權</dt><dd class=${perm === 'denied' ? 'bad' : ''}>${PERM_ZH[perm] || perm}</dd>`}
+      <dt>瀏覽器語言</dt><dd>${(navigator.languages || [navigator.language]).slice(0, 3).join(', ')}</dd>
+      ${last && html`<dt>上一次</dt><dd>${last}</dd>`}
+    </dl>
+    ${why && html`<p class="small">${why}</p>`}
+    ${s.engine && html`<div class="row gap wrap"><button class=${'btn' + (ph !== 'idle' ? ' rec' : '')} onClick=${test}><${Icon} n="mic"/> ${ph === 'idle' ? '試講一句英文' : '停止'}</button>
+      <span class="small mute">${ph === 'starting' ? '開麥克風中…第一次會跳出詢問，選「允許」。' : ph === 'listening' ? '請說：Good morning, everyone.，再按停止。' : '用滑鼠點，不要用空白鍵。'}</span></div>`}
+    ${heard && html`<p class="live"><${Icon} n="mic"/> ${heard}</p>`}
+    ${note && html`<p class="small">${note}</p>`}
+    <details open=${!s.engine}><summary>系統聽寫（任何視窗都能用，包括桌面 App）</summary>
+      <p class="small">${voice.osDictation()} 練習時把作答方式選「打字／聽寫」，說完按 Enter。外師的聲音也會被聽進去，戴耳機最好。</p>
+      <textarea aria-label="系統聽寫測試" placeholder="點這裡，再用系統聽寫說一句英文試試"></textarea></details>
+  </section>`;
+}
+
 function VoiceCard() {
   const st = store.settings();
+  const [, redo] = useState(0);
+  useEffect(() => {
+    const s = window.speechSynthesis; if (!s?.addEventListener) return;
+    const f = () => redo(x => x + 1);
+    s.addEventListener('voiceschanged', f); return () => s.removeEventListener('voiceschanged', f);
+  }, []);
+  const us = voice.usVoices();
   return html`<section class="card">
     <h2><${Icon} n="speak"/> 聲音</h2>
-    <${Field} label="外師的聲音" hint="系統語音反應最快；Claude 語音比較自然。">
-      <${Seg} label="語音引擎" value=${st.engine} onChange=${v => store.setSettings({ engine: v })} options=${[['auto', '自動'], ['system', '系統'], ['claude', 'Claude']]}/></${Field}>
+    <${Field} label="外師的聲音（發音示範）" hint=${`現在用：${voice.teacherVoiceLabel()}。自動＝先找這台電腦最自然的美式語音，沒有就用 Claude 的美式語音；外師不調音高。`}>
+      <select aria-label="外師的聲音" value=${st.teacherVoice || 'auto'} onChange=${e => store.setSettings({ teacherVoice: e.target.value })}>
+        <option value="auto">自動（最自然的美式）</option>
+        <option value="claude">Claude 語音（美式）</option>
+        ${us.map(v => html`<option value=${v.uri}>${v.name}${v.q >= 85 ? '・自然' : v.q < 60 ? '・較機械' : ''}</option>`)}
+      </select></${Field}>
+    ${voice.MAC && !us.some(v => v.q >= 85) && html`<p class="small mute">Mac 可以免費下載更自然的美式語音：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音 → 英文（美國），勾選標示「進階／Premium」或「增強／Enhanced」的聲音（例如 Ava、Zoe），下載後回來選它。</p>`}
+    <${Field} label="同學的聲音" hint="同學是各國學員，口音本來就不同；要模仿的是外師。">
+      <${Seg} label="同學的語音引擎" value=${st.engine} onChange=${v => store.setSettings({ engine: v })} options=${[['auto', '自動'], ['system', '系統'], ['claude', 'Claude']]}/></${Field}>
     <${Field} label=${`語速 ${st.rate.toFixed(2)}×`}><input type="range" min="0.7" max="1.4" step="0.05" value=${st.rate} onInput=${e => store.setSettings({ rate: +e.target.value })} aria-label="語速"/></${Field}>
     <${Field} label="試聽"><div class="row gap wrap">${['teacher', 'kenji', 'ana', 'minjun', 'omar', 'lena'].map(k => html`<button class="btn sm ghost" onClick=${() => voice.speak(k === 'teacher' ? 'Good morning, everyone. Let’s get started.' : `Hi, I’m ${voice.CAST[k].name}. Nice to meet you.`, { who: k })}>${voice.CAST[k].name}</button>`)}</div></${Field}>
     <${Field} label="提示音效"><${Switch} label="提示音效" checked=${st.sound} onChange=${v => { store.setSettings({ sound: v }); setSound(v); if (v) sfx('good'); }}/></${Field}>
@@ -145,6 +205,6 @@ function DataCard() {
 export function Settings() {
   return html`<div class="settings">
     <header class="page-head"><h1>設定</h1></header>
-    <div class="set-grid"><${DesktopCard}/><${DoseCard}/><${DrillCard}/><${VoiceCard}/><${AICard}/><${DataCard}/></div>
+    <div class="set-grid"><${DesktopCard}/><${DoseCard}/><${DrillCard}/><${MicCard}/><${VoiceCard}/><${AICard}/><${DataCard}/></div>
   </div>`;
 }

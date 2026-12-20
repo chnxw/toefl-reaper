@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS = {
   classMode: true, listenOnly: false, autoOk: true,
   noise: 1, noiseVol: 0.35,
   engine: 'auto', rate: 1,
-  aiTier: 'default', drillTier: 'default', nick: '',
+  aiTier: 'default', drillTier: 'default', nick: '', feynLang: 'en', teacherVoice: 'auto',
   examDate: '', target: 5,
   loci: LOCI.slice(), palaceN: 5,
   sound: true, notify: true,

@@ -76,6 +76,7 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
   const [log, setLog] = useState([]); // {it, given, res, lat}
   const [judging, setJudging] = useState(false);
   const [pass, setPass] = useState(1);
+  const [hot, setHot] = useState(false); // the microphone is really open
   const t0 = useRef(0), first = useRef(0), mic = useRef(null), typed = useRef(null), alive = useRef(true), cueToken = useRef(0);
   const cur = queue[pos];
   const it = cur?.it;
@@ -263,6 +264,9 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
       return !p;
     });
   }
+  function primeMic() {
+    voice.primeMic().then(r => toast(r ? voice.reasonText(r) : '麥克風可以用了。按住空白鍵說英文。'));
+  }
   // keys
   useKeys({
     ' ': (e, ud) => {
@@ -272,16 +276,30 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
       if (R.current.phase === 'wait' && mode === 'say') { stamp(); return reveal(''); }
       if (R.current.phase === 'reveal' && R.current.verdict === 'pending') return judgeSelf(true);
       if (R.current.phase === 'wait' && mode === 'ptt' && !mic.current) {
-        stamp();
-        mic.current = voice.listen({ onText: t => setSaid(t) });
-        if (!mic.current) { toast('這個視窗不能語音辨識，改成「說出口＋自評」。'); setMode('say'); return; }
+        stamp(); setHot(false);
+        mic.current = voice.listen({ onText: t => setSaid(t), onListening: () => setHot(true) });
+        if (!mic.current) { toast(voice.whyNot() + ' 先改成「說出口＋自評」。'); setMode('say'); first.current = 0; return; }
         go('listen');
       }
     },
     'up:Space': () => {
       if (R.current.phase === 'listen' && mic.current) {
         const m = mic.current; mic.current = null;
-        m.stop().then(t => reveal(t || R.current.said));
+        m.stop().then(t => {
+          const inf = m.info();
+          if (!t && !inf.heard) {
+            // Nothing was heard because the microphone never opened (Claude asked for it, or the
+            // key was let go too soon): no grade, the same item again.
+            const r = inf.consent ? 'consent' : !inf.reason || inf.reason === 'stopped' ? 'silent' : inf.reason;
+            const hard = voice.hardFail(inf) || !voice.canListen();
+            toast(voice.reasonText(r) + (hard ? ' 先改成「說出口＋自評」。' : ''));
+            if (hard) setMode('say');
+            if (R.current.phase !== 'listen') return;
+            setSaid(''); first.current = 0; t0.current = performance.now(); setLeft(limit);
+            return go('wait');
+          }
+          reveal(t || R.current.said);
+        });
       }
     },
     Enter: () => {
@@ -333,8 +351,8 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
   return html`<section class=${'drill' + (paused ? ' paused' : '')}>
     <div class="drill-top">
       <div class="grow"><p class="eyebrow">${T.zh} · ${T.en}${pack.ai ? ' · AI 外師出題' : ''}</p><h2>${pack.title}</h2></div>
-      <${Seg} label="作答方式" value=${mode} onChange=${m => { if (m === 'ptt' && !voice.canListen()) { toast('這個視窗不能語音辨識。到 Claude 主視窗或 Chrome 開才有。'); return; } setMode(m); }}
-        options=${[['ptt', '按住說'], ['say', '說出口＋自評'], ['type', '打字']]}/>
+      <${Seg} label="作答方式" value=${mode} onChange=${m => { if (m === 'ptt' && !voice.canListen()) { toast(voice.whyNot()); return; } setMode(m); }}
+        options=${[['ptt', '按住說'], ['say', '說出口＋自評'], ['type', '打字／聽寫']]}/>
       ${onQuit && html`<button class="btn ghost sm" onClick=${onQuit}>離開</button>`}
     </div>
     <div class="bar"><i style=${`width:${progress * 100}%`}></i></div>
@@ -347,9 +365,12 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
           <p class="mute">${pack.instr}</p>
           <ul class="rules">
             <li>外師說提示，你要在 <b>${sec(limit)} 秒</b>內開口。重點不是答對，是答快。</li>
-            <li>${mode === 'ptt' ? html`<b>按住 <${Kbd} k="Space"/> 說</b>，放開就判分。` : mode === 'say' ? html`<b>大聲說出來</b>，再按 <${Kbd} k="Space"/> 看答案；說錯按 <${Kbd} k="F"/>。` : html`打字後按 <${Kbd} k="Enter"/>。`}</li>
+            <li>${mode === 'ptt' ? html`<b>按住 <${Kbd} k="Space"/> 說</b>，放開就判分。` : mode === 'say' ? html`<b>大聲說出來</b>，再按 <${Kbd} k="Space"/> 看答案；說錯按 <${Kbd} k="F"/>。` : html`打字（或用系統聽寫說進框裡）後按 <${Kbd} k="Enter"/>。`}</li>
             ${classMode && html`<li>同學有時會先答；答錯時外師會說 “You?”——換你修正。</li>`}
           </ul>
+          ${mode === 'ptt' && voice.listenKind() === 'claude' && !voice.micOk() && html`<p class="micprime"><button class="btn sm" onClick=${primeMic}><${Icon} n="mic"/> 先允許麥克風（只要一次）</button>
+            <span class="small mute">第一次用時 Claude 會問能不能用麥克風，用滑鼠點這裡回答，之後按住空白鍵就能直接說。</span></p>`}
+          ${mode === 'type' && !voice.canListen() && html`<p class="small mute">想用說的：${voice.osDictation()}</p>`}
           <button class="btn primary big" onClick=${begin}>開始 <${Kbd} k="Space"/></button>
         </div>` : html`<div class="cuebox">
           ${it?.from && showText && html`<p class="from">${it.from}</p>`}
@@ -365,7 +386,7 @@ export function DrillRun({ pack, onDone, onQuit, deadline, compact }) {
             </form>`}
             ${phase === 'wait' && mode === 'ptt' && html`<p class="hint">按住 <${Kbd} k="Space"/> 說</p>`}
             ${phase === 'wait' && mode === 'say' && html`<p class="hint">大聲說出來，然後按 <${Kbd} k="Space"/></p>`}
-            ${phase === 'listen' && html`<p class="live"><${Icon} n="mic"/> ${said || '聽你說…'}</p>`}
+            ${phase === 'listen' && html`<p class=${'live' + (hot ? '' : ' cold')}><${Icon} n="mic"/> ${said || (hot ? '聽你說…' : '開麥克風中…等這行變紅再說')}</p>`}
             ${phase === 'reveal' && html`<div class=${'verdict ' + (verdict === 'pending' ? '' : verdict === 'no' ? 'bad' : 'good')}>
               <p class="ans">${it.a}</p>
               ${said && html`<p class="small">你說：${said}</p>`}

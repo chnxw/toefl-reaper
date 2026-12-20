@@ -232,6 +232,16 @@ details { margin: 12px 0; } summary { cursor: pointer; color: var(--mute); }
 .missw { text-decoration: underline wavy var(--blood); text-underline-offset: 5px; color: var(--blood); }
 .live { display: flex; align-items: center; gap: 8px; color: var(--ink); background: var(--card2); border-radius: 10px; padding: 9px 13px; margin: 0; }
 .live svg { width: 18px; height: 18px; color: var(--blood); animation: pulse 1.2s infinite; flex: none; }
+.live.cold { color: var(--mute); }
+.live.cold svg { color: var(--mute); animation: none; }
+.micprime { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.mictest { display: grid; gap: 10px; }
+.mictest dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.mictest dt { color: var(--mute); }
+.mictest dd { margin: 0; }
+.mictest .ok { color: var(--ok); }
+.mictest .bad { color: var(--bad); }
+.mictest textarea { width: 100%; min-height: 64px; }
 .hint { color: var(--mute); margin: 0; }
 
 /* feynman, palace, night */

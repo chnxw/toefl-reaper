@@ -147,14 +147,15 @@ function Talk({ mode, topic, minutes, onDone }) {
   function startMic() {
     if (mic.current || busy) return;
     voice.hush();
-    mic.current = voice.listen({ onText: setLive, onEnd: () => { if (mic.current) { mic.current = null; setRec(false); } } });
-    if (!mic.current) { toast('這個視窗不能語音辨識：用打字回答。（Claude 主視窗或 Chrome 可以）'); return; }
+    const h = voice.listen({ onText: setLive, onEnd: (t, r) => { if (mic.current === h) { mic.current = null; setRec(false); if (!t && r !== 'stopped') toast(voice.missText(h.info())); } } });
+    mic.current = h;
+    if (!h) { toast(voice.whyNot() + ' 先用打字回答。'); return; }
     setRec(true);
   }
   function stopMic() {
     const m = mic.current; if (!m) return;
     mic.current = null; setRec(false);
-    m.stop().then(t => { if (t) send(t); else setLive(''); });
+    m.stop().then(t => { if (t) return send(t); setLive(''); const why = voice.missText(m.info()); if (why) toast(why); });
   }
   async function finish() {
     ctl.current?.abort(); voice.hush(); setOver(true);
@@ -180,7 +181,7 @@ function Talk({ mode, topic, minutes, onDone }) {
     <p>主題：<b>${t.zh}</b>（${t.en}）。${mode === 'class' ? '同學會先講、有時會講錯，外師會自然地幫他們改；最後一定輪到你。' : '外師只講一兩句就把話丟回給你。'}</p>
     <ul class="rules">
       <li>不翻譯、不查字典。說錯沒關係，外師會用「換個說法再說一次」的方式幫你改（recast）。</li>
-      <li>${voice.canListen() ? html`按住 <${Kbd} k="Space"/> 說話，放開送出；或在下面打字。` : '這個視窗不能語音辨識：在下面打字回答，同時「大聲唸出你打的字」。'}</li>
+      <li>${voice.canListen() ? html`按住 <${Kbd} k="Space"/> 說話，放開送出；或在下面打字。` : `${voice.whyNot()} 在下面打字回答，同時「大聲唸出你打的字」。`}</li>
       <li>大約 ${minutes} 分鐘。時間到按「下課」，外師會整理你的錯誤和要練的句型。</li>
     </ul>
     ${!ai.aiOn() && html`<p class="warnline">外師課需要 Claude。這個視窗目前沒有連上（看側欄的 AI 狀態）。</p>`}
@@ -221,6 +222,7 @@ function Interview({ onDone }) {
   const [answers, setAnswers] = useState([]);
   const [text, setText] = useState('');
   const [rec, setRec] = useState(false);
+  const [hot, setHot] = useState(false);
   const [res, setRes] = useState(null);
   const mic = useRef(null), alive = useRef(true);
   const [mode, setMode] = useState(() => (answerMode() === 'ptt' ? 'mic' : answerMode() === 'type' ? 'type' : 'say'));
@@ -236,15 +238,19 @@ function Interview({ onDone }) {
   }
   function startMic() {
     if (mic.current) return;
-    mic.current = voice.listen({ onText: setText });
-    if (!mic.current) { toast('這個視窗不能語音辨識：改成「說出口」或「打字」。'); setMode('say'); return; }
+    setHot(false);
+    mic.current = voice.listen({ onText: setText, onListening: () => setHot(true), onEnd: (t, r) => { if (!t && r !== 'stopped' && mic.current) { mic.current = null; setRec(false); toast(voice.missText({ heard: false, reason: r })); } } });
+    if (!mic.current) { toast(voice.whyNot() + ' 先改成「說出口」。'); setMode('say'); return; }
     setRec(true);
   }
   async function stopAnswer() {
     if (phase !== 'answer') return;
     setPhase('between');
     let t = text;
-    if (mic.current) { const m = mic.current; mic.current = null; setRec(false); t = (await m.stop()) || t; }
+    if (mic.current) {
+      const m = mic.current; mic.current = null; setRec(false); t = (await m.stop()) || t;
+      const why = !t && voice.missText(m.info()); if (why) toast(why);
+    }
     sfx('chime');
     const next = answers.concat({ q: set.questions[i], a: t.trim() });
     setAnswers(next);
@@ -290,8 +296,8 @@ function Interview({ onDone }) {
     <p class="eyebrow">Speaking・Take an Interview</p>
     <h2>${set.topic}：4 題，每題 45 秒，沒有準備時間</h2>
     <p>聽到題目就開口。框架：<b>主張 → 理由 → 例子 → 收尾</b>。卡住時用填充句爭取時間（That’s a good question…），不要停。</p>
-    <${Seg} label="作答方式" value=${mode} onChange=${m => { if (m === 'mic' && !voice.canListen()) { toast('這個視窗不能語音辨識。'); return; } setMode(m); }}
-      options=${[['mic', '語音辨識'], ['say', '說出口（不評分）'], ['type', '打字']]}/>
+    <${Seg} label="作答方式" value=${mode} onChange=${m => { if (m === 'mic' && !voice.canListen()) { toast(voice.whyNot()); return; } setMode(m); }}
+      options=${[['mic', '語音辨識'], ['say', '說出口（不評分）'], ['type', '打字／聽寫']]}/>
     <p class="mute small">${mode === 'say' ? '只計時，不會送給外師評分。' : mode === 'type' ? '打字比說話慢，練的是結構。' : '按空白鍵開始錄，再按一次結束。'}</p>
     <button class="btn primary big" onClick=${() => ask(0)}>開始面試 <${Kbd} k="Space"/></button>
   </section>`;
@@ -303,7 +309,7 @@ function Interview({ onDone }) {
     ${phase === 'answer' && html`<div class="answer-zone">
       <${Ring} left=${left} total=${ANSWER_MS} size=${110}><b>${Math.ceil(left / 1000)}</b></${Ring}>
       ${mode === 'type' ? html`<textarea id="iv-text" rows="5" value=${text} onInput=${e => setText(e.target.value)} placeholder="開始打…" autofocus></textarea>`
-        : mode === 'mic' ? html`<p class="live">${rec ? html`<${Icon} n="mic"/> ${text || '聽你說…'}` : html`按 <${Kbd} k="Space"/> 開始說`}</p>`
+        : mode === 'mic' ? html`<p class="live">${rec ? html`<${Icon} n="mic"/> ${text || (hot ? '聽你說…' : '開麥克風中…')}` : html`按 <${Kbd} k="Space"/> 開始說`}</p>`
         : html`<p class="hint">大聲回答。說完按 <${Kbd} k="Space"/>。</p>`}
       <button class="btn" onClick=${() => (mode === 'mic' && !rec ? startMic() : stopAnswer())}>${mode === 'mic' && !rec ? '開始說' : '說完了，下一題'}</button>
     </div>`}
