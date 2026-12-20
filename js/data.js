@@ -119,7 +119,8 @@ export async function newCandidates(mod, limit) {
 
 export async function buildSession(mod, { extraNew = 0, onlyNew = false, ids = null } = {}) {
   if (ids) return ids;
-  const due = onlyNew ? [] : store.dueIds(mod).slice(0, store.state().settings.maxRev);
+  // Learning steps due within 20 minutes come along, so a session resumed after a reload still has them.
+  const due = onlyNew ? [] : store.dueIds(mod, Date.now(), 20 * 60000).slice(0, store.state().settings.maxRev);
   const n = store.newLeft(mod) + extraNew;
   const news = n > 0 ? await newCandidates(mod, n) : [];
   return interleave(due, news);

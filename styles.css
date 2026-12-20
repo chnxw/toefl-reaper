@@ -172,6 +172,10 @@ textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 1
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; border: 1px solid var(--line);
   background: var(--card); padding: 22px 20px; display: flex; flex-direction: column; overflow-y: auto; }
 .face.back { transform: rotateY(180deg); }
+/* Safari still draws positioned children (the 斬 button, NEW chip) of a face turned away, mirrored.
+   Hide the turned-away face once the card passes 90° (about 0.06 s into the flip). */
+.flash .face { transition: visibility 0s linear .06s; }
+.flash.flipped .face.front, .flash:not(.flipped) .face.back { visibility: hidden; }
 .face.front { align-items: center; justify-content: center; text-align: center; gap: 10px; background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--c) 14%, var(--card)), var(--card)); }
 .headword { font: 700 clamp(34px, 11vw, 52px)/1.05 var(--serif); letter-spacing: -.015em; overflow-wrap: anywhere; }
 .ipa { color: var(--mute); font-size: 16px; }

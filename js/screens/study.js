@@ -5,9 +5,15 @@ import * as data from '../data.js';
 import { back, replace, go } from '../nav.js';
 import { Icon, MOD_META, Hl, Mascot, confetti, Sheet, popText } from '../ui.js';
 import { preview, NEW, KILLED, REVIEW } from '../fsrs.js';
-import { fmtIvl, speak, sfx, buzz, shuffle, norm, lev, clozeSplit, MIN } from '../lib.js';
+import { fmtIvl, speak, sfx, buzz, shuffle, norm, lev, clozeSplit, MIN, studyDay } from '../lib.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+
+// An unfinished session is remembered, so if the phone reloads or kills the page mid-way the app
+// reopens straight into it (main.js). Leaving the session on purpose forgets it.
+export const SESS_KEY = 'reaper:sess';
+const markSess = mod => { try { localStorage.setItem(SESS_KEY, JSON.stringify({ mod, d: studyDay(), t: Date.now() })); } catch { /* private mode */ } };
+const clearSess = () => { try { localStorage.removeItem(SESS_KEY); } catch { /* private mode */ } };
 
 function roundRobin(parts) {
   const out = [];
@@ -50,6 +56,9 @@ export function Study({ route }) {
     })().catch(() => setQueue([]));
   }, []);
 
+  useEffect(() => clearSess, []); // unmounting = the user left the session (a killed page never unmounts)
+  useEffect(() => { if (queue && !queue.length) clearSess(); }, [queue]);
+
   const head = queue && queue[0];
   useEffect(() => {
     if (!head) return;
@@ -84,6 +93,7 @@ export function Study({ route }) {
   function onRate(id, g) {
     const before = store.getCard(id);
     const after = store.review(id, g);
+    if (!route.ids) markSess(route.mod || 'mix');
     const s = stat.current;
     s.n++; if (g > 1) s.c++; s.xp += g > 1 ? 10 : 3;
     if (before.st === NEW || before.st === KILLED) s.newN++;
@@ -91,6 +101,7 @@ export function Study({ route }) {
   }
   function onKill(id) {
     store.kill(id); sfx('slash'); buzz(20); popText('斬！');
+    if (!route.ids) markSess(route.mod || 'mix');
     advance(id, null);
   }
 

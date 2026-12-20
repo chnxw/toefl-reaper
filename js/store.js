@@ -31,14 +31,22 @@ function emit() {
   queueMicrotask(() => { emitQueued = false; subs.forEach(f => f()); });
 }
 
-/* ---------------- local persistence ---------------- */
+/* ---------------- local persistence ----------------
+ * Every change is written to localStorage at once: it is synchronous, so an answer is kept even if
+ * the phone kills the tab a moment later. A copy also goes to IndexedDB, which the service worker
+ * reads for reminders and which still works if localStorage is full. iOS Safari can lose or hang its
+ * IndexedDB connection after the app has been in the background, so each IndexedDB call times out
+ * and reconnects next time, and loading takes whichever copy was saved last.
+ */
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
+const LS_STATE = 'reaper:state';
 let idbP = null;
 function idb() {
   if (!idbP) idbP = new Promise((res, rej) => {
     try {
       const r = indexedDB.open('reaper', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => { const db = r.result; db.onclose = () => { idbP = null; }; res(db); };
       r.onerror = () => rej(r.error);
     } catch (e) { rej(e); }
   });
@@ -46,49 +54,63 @@ function idb() {
 }
 async function kvGet(k) {
   try {
-    const db = await idb();
-    return await new Promise((res, rej) => {
-      const q = db.transaction('kv').objectStore('kv').get(k);
-      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
-    });
-  } catch {
-    try { const v = localStorage.getItem('reaper:' + k); return v ? JSON.parse(v) : undefined; } catch { return undefined; }
-  }
+    return await withTimeout((async () => {
+      const db = await idb();
+      return new Promise((res, rej) => {
+        const q = db.transaction('kv').objectStore('kv').get(k);
+        q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+      });
+    })(), 2000);
+  } catch { idbP = null; return undefined; }
 }
 async function kvSet(k, v) {
   try {
-    const db = await idb();
-    await new Promise((res, rej) => {
+    const db = await withTimeout(idb(), 3000);
+    await withTimeout(new Promise((res, rej) => {
       const t = db.transaction('kv', 'readwrite');
-      t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
+      t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    }), 5000);
     return true;
-  } catch {
-    try { localStorage.setItem('reaper:' + k, JSON.stringify(v)); return true; } catch { return false; }
-  }
+  } catch { idbP = null; return false; }
 }
+function lsGet() { try { const v = localStorage.getItem(LS_STATE); return v ? JSON.parse(v) : undefined; } catch { return undefined; } }
+// Nothing is written before load() has read the saved copies: an empty state must never overwrite them.
+let loaded = false;
+function lsSet() { if (!loaded) return true; try { localStorage.setItem(LS_STATE, JSON.stringify(S)); return true; } catch { return false; } }
 
 export let storageOk = true;
+let lsOk = true, idbOk = true;
 let saveTimer = 0;
 function scheduleSave() {
   S.updated = Date.now();
+  lsOk = lsSet();
+  storageOk = lsOk || idbOk;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 700);
   cloudSoon();
 }
 export async function saveNow() {
   clearTimeout(saveTimer);
-  storageOk = await kvSet('state', S);
+  if (!loaded) return;
+  lsOk = lsSet();
+  idbOk = await kvSet('state', S);
+  storageOk = lsOk || idbOk;
   await kvSet('summary', summary());
 }
+// Leaving the app (home button, app switcher, closing the tab): write now, before the page is frozen.
+addEventListener('pagehide', () => { lsSet(); saveNow(); });
 
 export async function load() {
-  const saved = await kvGet('state');
-  if (saved && saved.v === 1) {
+  const copies = [lsGet(), await kvGet('state')].filter(x => x && x.v === 1);
+  const saved = copies.sort((a, b) => (b.updated || 0) - (a.updated || 0))[0];
+  if (saved) {
     S = { ...fresh(), ...saved, settings: { ...DEFAULT_SETTINGS, ...saved.settings } };
   }
+  loaded = true;
   rollDay();
   emit();
+  // Ask the browser not to clear our data under storage pressure (granted to installed apps).
+  try { navigator.storage?.persist?.().catch(() => {}); } catch { /* unsupported */ }
   cloudInit();
 }
 
@@ -106,8 +128,6 @@ function cloudSoon() {
   clearTimeout(cloudTimer);
   cloudTimer = setTimeout(flushCloud, 4000);
 }
-const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
-
 async function cloudInit(tries = 0) {
   if (!window.claude?.use) { if (tries < 3 && window.self !== window.top) setTimeout(() => cloudInit(tries + 1), 600 * (tries + 1)); return; }
   try {
@@ -204,7 +224,7 @@ async function flushCloud() {
   }
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { saveNow(); flushCloud(); }
+  if (document.visibilityState === 'hidden') { lsSet(); saveNow(); flushCloud(); }
 });
 
 /* ---------------- day rollover, log ---------------- */
@@ -290,12 +310,13 @@ export function setSettings(patch) {
 }
 
 /* ---------------- queries ---------------- */
-export function dueIds(mod, now = Date.now()) {
+/** Cards due now. learnAhead (ms) also brings in learning steps that come due within that time. */
+export function dueIds(mod, now = Date.now(), learnAhead = 0) {
   const out = [];
   for (const [id, a] of Object.entries(S.cards)) {
     if (id[0] !== mod) continue;
     const st = a[6];
-    if ((st === LEARN || st === REVIEW || st === RELEARN) && a[2] <= now) out.push([id, a[2], st]);
+    if ((st === REVIEW && a[2] <= now) || ((st === LEARN || st === RELEARN) && a[2] <= now + learnAhead)) out.push([id, a[2], st]);
   }
   // learning steps first, then most overdue first
   out.sort((x, y) => (x[2] === REVIEW) - (y[2] === REVIEW) || x[1] - y[1]);

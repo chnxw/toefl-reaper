@@ -1,12 +1,12 @@
 import { html, render, useState, useEffect } from '../vendor/preact-htm.js';
 import * as store from './store.js';
-import { setFeedbackPrefs, setVoicePrefs, attachClaudeTts } from './lib.js';
-import { Icon } from './ui.js';
+import { setFeedbackPrefs, setVoicePrefs, attachClaudeTts, studyDay } from './lib.js';
+import { Icon, toast } from './ui.js';
 import { nav, tab, go } from './nav.js';
 import { Home } from './screens/home.js';
 import { ModuleHub, Lesson, Sift, Browse } from './screens/module.js';
 import { WordList } from './screens/wordlist.js';
-import { Study } from './screens/study.js';
+import { Study, SESS_KEY } from './screens/study.js';
 import { GamesHub, Game } from './screens/games.js';
 import { LevelTest } from './screens/level.js';
 import { Stats } from './screens/stats.js';
@@ -70,9 +70,16 @@ async function boot() {
   if (h === 'games' || h === 'stats' || h === 'settings') tab(h);
   else if (h === 'study') go({ s: 'study', mod: 'mix' });
   else if (h === 'words') go({ s: 'az', mod: 'w' });
+  // A session the phone cut off (tab reloaded or killed) within the last 30 minutes: go straight back in.
+  let resumed = false;
+  try {
+    const ss = JSON.parse(localStorage.getItem(SESS_KEY) || 'null');
+    if (!h && ss && ss.d === studyDay() && Date.now() - ss.t < 30 * 60000) { go({ s: 'study', mod: ss.mod }); resumed = true; }
+  } catch { /* private mode */ }
   const root = document.getElementById('app');
   root.textContent = '';
   render(html`<${App}/>`, root);
+  if (resumed) toast('接回剛才的收割：前面答過的都已存好', 3200);
   startReminderLoop();
   if (!window.speechSynthesis && window.claude?.use) window.claude.use('tts').then(t => t && attachClaudeTts(t)).catch(() => {});
   if ('serviceWorker' in navigator && !window.claude) {
