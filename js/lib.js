@@ -72,6 +72,8 @@ let ac;
 function tone(freq, dur, type = 'sine', vol = 0.08, when = 0) {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    // iOS suspends the context after the app was in the background; sounds then stay silent.
+    if (ac.state !== 'running') ac.resume?.().catch(() => {});
     const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);

@@ -14,7 +14,7 @@ export const GAMES = [
   { id: 'boss', name: '遺忘魔王', desc: '你最常忘的卡合體成 Boss', icon: 'crown', c: '#b04cff', unit: '分' },
   { id: 'ctest', name: 'Complete the Words', desc: '新托福題型：補完被砍半的字', icon: 'puzzle', c: 'var(--g)', unit: '/10' },
   { id: 'build', name: 'Build a Sentence', desc: '新托福題型：排出回應，多一塊是陷阱', icon: 'blocks', c: 'var(--g)', unit: '/10' },
-  { id: 'blitz', name: '語感閃電', desc: '搭配、介系詞、語域，8 秒一題三條命', icon: 'wave', c: 'var(--s)', unit: '題' },
+  { id: 'blitz', name: '語感閃電', desc: '搭配、介系詞、語域，8 秒一題（長題加秒），三條命', icon: 'wave', c: 'var(--s)', unit: '題' },
   { id: 'dictation', name: '聽寫地獄', desc: '只聽發音，拼出 C2 單字', icon: 'ear', c: 'var(--p)', unit: '分' },
   { id: 'survival', name: '死神模式', desc: '四種題型混在一起，一條命，越來越快。錯一題就結束。', icon: 'skull', c: 'var(--blood)', unit: '題', wide: true },
 ];
@@ -57,37 +57,68 @@ export function Game({ id }) {
 /* ---------------- shared pieces ---------------- */
 function Bar({ g, children }) {
   return html`<div class="hud">
-    <button class="iconbtn" onClick=${back} aria-label="離開"><${Icon} n="close"/></button>
+    <button type="button" class="iconbtn" onClick=${back} aria-label="離開"><${Icon} n="close"/></button>
     <b class="grow serif" style="font-size:17px">${g.name}</b>${children}
   </div>`;
 }
-const TimeBar = ({ left, total }) => html`<div class="timer" role="timer" aria-label=${`剩 ${Math.ceil(left / 1000)} 秒`}><i style=${`width:${Math.min(100, left / total * 100)}%`}></i></div>`;
+/** Countdown bar. It reads the clock on every frame and moves by transform, so the game around it never re-renders for it. */
+function TimeBar({ clock, total, zero }) {
+  const el = useRef(null);
+  const p = useRef(); p.current = { total, zero };
+  useEffect(() => {
+    let raf = 0, last = -1, low = null;
+    const frame = () => {
+      const i = el.current;
+      if (i) {
+        const r = p.current.zero ? 0 : Math.min(1, clock.left() / p.current.total);
+        if (Math.abs(r - last) > 0.0008) { last = r; i.style.transform = `scaleX(${r.toFixed(4)})`; }
+        const l = r > 0 && r < 0.25;
+        if (l !== low) { low = l; i.classList.toggle('low', l); }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    frame();
+    return () => cancelAnimationFrame(raf);
+  }, [clock]);
+  return html`<div class="timer" aria-hidden="true"><i class="fx" ref=${el}></i></div>`;
+}
 const Lives = ({ n, max }) => html`<div class="lives" aria-label=${`剩 ${n} 條命`}>${Array.from({ length: max }, (_, i) => html`<span class=${i < n ? '' : 'gone'}><${Icon} n="heart" fill/></span>`)}</div>`;
 
-/** A countdown that can be started, paused, extended and reset. */
+/** A countdown that can be started, paused, extended and reset. It re-renders its game once a second (`sec`), not ten times. */
 function useClock(total, onEnd) {
   const s = useRef({ end: 0, on: false, done: false, rem: total });
   const cb = useRef(onEnd); cb.current = onEnd;
-  const [left, setLeft] = useState(total);
+  const [sec, setSec] = useState(Math.ceil(total / 1000));
+  const shown = useRef(sec);
+  const ctl = useMemo(() => {
+    const show = ms => { const v = Math.ceil(ms / 1000); if (v !== shown.current) { shown.current = v; setSec(v); } };
+    const o = {
+      show,
+      left() { const c = s.current; return c.on ? Math.max(0, c.end - Date.now()) : c.rem; },
+      start() { const c = s.current; if (!c.on && !c.done) { c.on = true; c.end = Date.now() + c.rem; } },
+      pause() { const c = s.current; if (c.on) { c.rem = Math.max(0, c.end - Date.now()); c.on = false; } },
+      add(ms) { const c = s.current; if (c.on) c.end += ms; else c.rem = Math.max(0, c.rem + ms); show(o.left()); },
+      reset(ms) { const c = s.current; c.done = false; c.on = true; c.end = Date.now() + ms; c.rem = ms; show(ms); },
+      stop() { const c = s.current; if (c.on) c.rem = Math.max(0, c.end - Date.now()); c.done = true; c.on = false; },
+    };
+    return o;
+  }, []);
   useEffect(() => {
     const t = setInterval(() => {
       const c = s.current;
       if (!c.on || c.done) return;
       const l = Math.max(0, c.end - Date.now());
-      setLeft(l);
-      if (!l) { c.done = true; c.on = false; cb.current(); }
+      ctl.show(l);
+      if (!l) { c.done = true; c.on = false; c.rem = 0; cb.current(); }
     }, 100);
     return () => clearInterval(t);
   }, []);
-  const ctl = useMemo(() => ({
-    start() { const c = s.current; if (!c.on && !c.done) { c.on = true; c.end = Date.now() + c.rem; } },
-    pause() { const c = s.current; if (c.on) { c.rem = Math.max(0, c.end - Date.now()); c.on = false; } },
-    add(ms) { const c = s.current; if (c.on) c.end += ms; else c.rem += ms; },
-    reset(ms) { const c = s.current; c.done = false; c.on = true; c.end = Date.now() + ms; setLeft(ms); },
-    stop() { const c = s.current; c.done = true; c.on = false; },
-  }), []);
-  return [left, ctl];
+  return [sec, ctl];
 }
+// Long grammar items get extra time: 300 characters of C2 prose cannot even be read in 8 seconds.
+const qChars = q => (q.prompt || (q.err || []).map(p => typeof p === 'string' ? p : p.u).join('')).length + q.opts.join('').length;
+const readMs = q => Math.min(10000, Math.max(0, qChars(q) - 100) * 40);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function GameOver({ g, r }) {
   const [rec] = useState(() => { const old = store.state().best[g.id] || 0; return { isNew: store.setBest(g.id, r.score), old }; });
@@ -164,33 +195,46 @@ export function Prompt({ q }) {
   return html`<p class="qtext">${parts[0]}${parts.length > 1 && html`<span class="blank">\u00a0</span>`}${parts.slice(1).join('___')}</p>`;
 }
 
-/** Multiple choice. Reports once; the parent decides when to move on. */
+/**
+ * Multiple choice. Reports once; the parent decides when to move on. Give it a key that changes only
+ * when the question does: re-keying it on the answer would wipe the right/wrong marks and unlock it.
+ */
 function MCQ({ q, onDone, timeUp, explain }) {
   const [chosen, setChosen] = useState(null);
   const t0 = useRef(Date.now());
-  const locked = chosen !== null || timeUp;
+  const once = useRef(false);
+  const locked = chosen !== null || !!timeUp;
   function choose(i) {
-    if (locked) return;
+    if (locked || once.current) return;
+    // A tap in the first 250 ms is the tail of a double tap on the previous screen, not an answer.
+    if (Date.now() - t0.current < 250) return;
+    once.current = true;
     setChosen(i);
     const ok = i === q.a;
     sfx(ok ? 'good' : 'bad'); buzz(ok ? 10 : [20, 30, 20]);
     onDone(ok, Date.now() - t0.current);
   }
-  useEffect(() => {
-    const k = e => { const j = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase()); if (j >= 0 && j < q.opts.length) choose(j); };
-    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
-  });
-  return html`<div class="stack">
+  const onKey = useRef(); onKey.current = e => {
+    if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey) return;
+    const j = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+    if (j >= 0 && j < q.opts.length) choose(j);
+  };
+  useEffect(() => { const k = e => onKey.current(e); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
+  const ok = chosen === q.a;
+  return html`<div class="stack qin">
     <div class="qcard">
       <span class="qkind">${q.kind}</span>
       <${Prompt} q=${q}/>
       ${q.big && q.say && html`<div class="center"><${Speaker} text=${q.say}/></div>`}
     </div>
-    <div class="opts">${q.opts.map((o, i) => {
-      const cls = !locked ? '' : i === q.a ? 'right' : i === chosen ? 'wrong' : 'dim';
-      return html`<button class=${'opt ' + cls} onClick=${() => choose(i)}>${!q.fixedOrder && html`<b>${LET[i]}</b>`}<span>${o}</span></button>`;
+    <div class=${'opts' + (locked ? ' locked' : '')}>${q.opts.map((o, i) => {
+      const cls = !locked ? '' : i === q.a ? (i === chosen ? 'right got' : 'right') : i === chosen ? 'wrong' : 'dim';
+      const mark = !locked ? '' : i === q.a ? 'check' : i === chosen ? 'close' : '';
+      return html`<button class=${'opt ' + cls} onClick=${() => choose(i)} aria-pressed=${i === chosen}>
+        ${mark ? html`<b class="mk"><${Icon} n=${mark}/></b>` : !q.fixedOrder && html`<b>${LET[i]}</b>`}<span>${o}</span></button>`;
     })}</div>
-    ${explain && locked && chosen !== q.a && q.explain && html`<div class="explain">${q.explain}</div>`}
+    <p class="sr" role="status">${locked ? (ok ? '答對' : `${chosen === null ? '時間到' : '答錯'}，正解：${q.opts[q.a]}`) : ''}</p>
+    ${explain && locked && !ok && q.explain && html`<div class="explain">${q.explain}</div>`}
   </div>`;
 }
 
@@ -200,46 +244,71 @@ function Rush({ g, end }) {
   const [q, setQ] = useState(null);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
-  const st = useRef({ n: 0, c: 0, best: 0, score: 0, combo: 0, missed: [], review: [], over: false });
+  const [qn, setQn] = useState(0); // changes with the question only: the MCQ's key
+  const [stamp, setStamp] = useState(null);
+  const st = useRef({ n: 0, c: 0, best: 0, score: 0, combo: 0, missed: [], review: [], over: false, busy: false });
   const pool = useRef([]);
   const nextP = useRef(null);
   const make = async () => {
     if (!pool.current.length) pool.current = await data.knownishWords(40);
     return wordQ(pool.current.pop(), Math.random() < 0.35 ? 'def' : 'zh');
   };
+  // Build the next question after the current one has painted, not in the same frame.
+  const prefetch = () => setTimeout(() => { if (!st.current.over && !nextP.current) nextP.current = make(); }, 80);
+  const take = async () => {
+    const p = nextP.current || make(); nextP.current = null;
+    try { return await p; } catch { return make(); }
+  };
   const finish = () => {
     const s = st.current; if (s.over) return; s.over = true; clock.stop();
     end({ score: s.score, xp: s.score / 10, good: s.c >= s.n * 0.8, lines: `答 ${s.n} 題 · 對 ${s.c} 題 · 最高連擊 ${s.best}`, missed: s.missed, review: s.review });
   };
-  const [left, clock] = useClock(TOTAL, finish);
-  useEffect(() => { (async () => { setQ(await make()); nextP.current = make(); clock.start(); })(); }, []);
+  const [sec, clock] = useClock(TOTAL, finish);
+  useEffect(() => { (async () => { const first = await make(); setQ(first); setQn(1); clock.start(); prefetch(); })(); }, []);
   async function onDone(ok) {
     const s = st.current;
-    s.n++;
+    if (s.busy || s.over) return;
+    s.busy = true; s.n++;
+    clock.pause(); // the feedback pause is not the player's time
     if (ok) {
       s.c++; s.combo++; s.best = Math.max(s.best, s.combo);
-      s.score += 10 * (1 + Math.floor(s.combo / 5));
-      clock.add(1500);
+      const pts = 10 * (1 + Math.floor(s.combo / 5));
+      s.score += pts; clock.add(1500);
+      setStamp({ ok: true, t: `+${pts}`, s: '+1.5 秒' });
       if (s.combo % 5 === 0) { sfx('combo'); popText(`${s.combo} 連擊`); }
     } else {
+      const broke = s.combo;
       s.combo = 0; clock.add(-5000);
       s.missed.push(q.id); s.review.push(q.back);
+      setStamp({ ok: false, t: '−5 秒', s: broke >= 2 ? `${broke} 連擊斷了` : '' });
     }
     setScore(s.score); setCombo(s.combo);
-    await new Promise(r => setTimeout(r, ok ? 320 : 900));
+    await sleep(ok ? 420 : 1200);
     if (s.over) return;
-    const nq = await nextP.current; nextP.current = make();
-    if (!s.over) setQ(nq);
+    const nq = await take();
+    if (s.over) return;
+    setQ(nq); setQn(x => x + 1); setStamp(null); s.busy = false;
+    clock.start(); prefetch();
   }
   if (!q) return html`<${Loading} label="磨刀中"/>`;
+  const mult = 1 + Math.floor(combo / 5);
   return html`<div>
-    <${Bar} g=${g}><span class="combo">${combo >= 2 ? `×${1 + Math.floor(combo / 5)} · ${combo} 連擊` : ''}</span><b class="score">${score}</b></${Bar}>
-    <${TimeBar} left=${left} total=${TOTAL}/>
-    <${MCQ} key=${st.current.n} q=${q} onDone=${onDone}/>
+    <${Bar} g=${g}><span class="combo">${combo >= 2 ? `${mult > 1 ? `×${mult} · ` : ''}${combo} 連擊` : ''}</span><b class="score">${score}</b></${Bar}>
+    <div class="trow"><${TimeBar} clock=${clock} total=${TOTAL}/><b class=${'secs' + (stamp ? (stamp.ok ? ' gain' : ' hurt') : '')} aria-label=${`剩 ${sec} 秒`}>${sec}s</b></div>
+    <div class="rel">
+      ${stamp && html`<div class=${'stamp ' + (stamp.ok ? 'ok' : 'no')} aria-hidden="true">${stamp.t}${stamp.s && html`<small>${stamp.s}</small>`}</div>`}
+      <${MCQ} key=${qn} q=${q} onDone=${onDone}/>
+    </div>
   </div>`;
 }
 
 /* ---------------- 配對斬 · Match ---------------- */
+// Only this little counter ticks each second; the tile grid re-renders on taps alone.
+function Elapsed({ t0 }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const t = setInterval(() => tick(x => x + 1), 1000); return () => clearInterval(t); }, []);
+  return html`<b class="score">${t0 ? Math.round((Date.now() - t0) / 1000) : 0}s</b>`;
+}
 function Match({ g, end }) {
   const ROUNDS = 3;
   const [round, setRound] = useState(0);
@@ -247,17 +316,23 @@ function Match({ g, end }) {
   const [sel, setSel] = useState({ L: null, R: null });
   const [gone, setGone] = useState(() => new Set());
   const [bad, setBad] = useState(null);
-  const st = useRef({ t0: 0, miss: 0, missed: new Set(), review: [], over: false });
-  const [, tick] = useState(0);
-  useEffect(() => { const t = setInterval(() => tick(x => x + 1), 500); return () => clearInterval(t); }, []);
+  const st = useRef({ t0: 0, miss: 0, missed: new Set(), review: [], over: false, used: new Set() });
   useEffect(() => {
     (async () => {
-      const words = await data.knownishWords(4);
       const { list } = await data.loadPhrases();
-      const S = store.state();
       const seenP = list.filter(p => store.hasCard('p:' + p.p));
-      const phrases = sample(seenP.length >= 6 ? seenP : list.filter(p => p.cur), 2);
-      const items = [...words.map(w => ({ k: 'w:' + w.w, en: w.w, zh: zhOf(w) })), ...phrases.map(p => ({ k: 'p:' + p.p, en: p.p, zh: zhOf(p) }))];
+      // No two tiles may share a meaning (or a word from an earlier round): a pair must have one answer.
+      const used = st.current.used, zhs = new Set();
+      const uniq = (xs, n) => xs.filter(x => {
+        if (!x.zh || used.has(x.k) || zhs.has(x.zh)) return false;
+        zhs.add(x.zh); return true;
+      }).slice(0, n);
+      const asTile = w => ({ k: 'w:' + w.w, en: w.w, zh: zhOf(w) });
+      let words = uniq((await data.knownishWords(14)).map(asTile), 4);
+      if (words.length < 4) words = [...words, ...uniq((await data.randomWords(20)).map(asTile), 4 - words.length)];
+      const phrases = uniq(sample(seenP.length >= 12 ? seenP : list.filter(p => p.cur), 8).map(p => ({ k: 'p:' + p.p, en: p.p, zh: zhOf(p) })), 2);
+      const items = [...words, ...phrases];
+      items.forEach(x => used.add(x.k));
       setTiles({ items, L: shuffle(items.slice()), R: shuffle(items.slice()) });
       setGone(new Set()); setSel({ L: null, R: null });
       if (!st.current.t0) st.current.t0 = Date.now();
@@ -289,10 +364,9 @@ function Match({ g, end }) {
     } else setSel(ns);
   }
   if (!tiles) return html`<${Loading} label="洗牌中"/>`;
-  const sec = st.current.t0 ? Math.round((Date.now() - st.current.t0) / 1000) : 0;
   const cls = (side, it) => 'mtile' + (side === 'L' ? ' en' : '') + (gone.has(it.k) ? ' gone' : '') + (sel[side]?.k === it.k ? ' sel' : '') + (bad && sel[side]?.k === it.k ? ' bad' : '');
   return html`<div>
-    <${Bar} g=${g}><span class="mute small">第 ${round + 1}/${ROUNDS} 回</span><b class="score">${sec}s</b></${Bar}>
+    <${Bar} g=${g}><span class="mute small">第 ${round + 1}/${ROUNDS} 回</span><${Elapsed} t0=${st.current.t0}/></${Bar}>
     <p class="small mute" style="margin-bottom:10px">左邊英文、右邊中文，點一對就斬。配錯一次扣分。</p>
     <div class="matchgrid">
       <div class="list">${tiles.L.map(it => html`<button class=${cls('L', it)} onClick=${() => tap('L', it)}>${it.en}</button>`)}</div>
@@ -394,14 +468,14 @@ function CTest({ g, end }) {
   const gaps = useMemo(() => segs ? segs.filter(s => s.ans) : [], [segs]);
   const right = i => norm(vals[i] || '') === gaps[i].ans.toLowerCase();
   function check() { if (done) return; clock.stop(); setDone(true); const n = gaps.filter((_, i) => right(i)).length; sfx(n >= 7 ? 'win' : 'bad'); }
-  const [left, clock] = useClock(TOTAL, check);
+  const [sec, clock] = useClock(TOTAL, check);
   if (!p) return html`<${Loading} label="挑一篇學術短文"/>`;
   const correct = done ? gaps.filter((_, i) => right(i)).length : 0;
   let gi = -1;
-  const mm = Math.floor(left / 60000), ss = Math.floor(left / 1000) % 60;
+  const mm = Math.floor(sec / 60), ss = sec % 60;
   return html`<div>
     <${Bar} g=${g}><b class="score" style="font-size:20px">${done ? `${correct}/10` : `${mm}:${String(ss).padStart(2, '0')}`}</b></${Bar}>
-    ${!done && html`<${TimeBar} left=${left} total=${TOTAL}/>`}
+    ${!done && html`<${TimeBar} clock=${clock} total=${TOTAL}/>`}
     <p class="small mute" style="margin-bottom:10px">${p.field} · ${p.title} — 第一句完整；之後每隔一個字砍掉後半，把它補完。</p>
     <div class="card ctest">${segs.map(s => {
       if (!s.ans) return s.t;
@@ -409,14 +483,14 @@ function CTest({ g, end }) {
       const cls = done ? (right(i) ? 'right' : 'wrong') : '';
       return html`<span class="gap">${s.pre}<input ref=${el => { refs.current[i] = el; }} class=${cls} value=${vals[i] || ''} readOnly=${done}
         style=${`width:${s.ans.length * 0.62 + 0.7}em`} maxLength=${s.ans.length + 2} placeholder=${'_'.repeat(s.ans.length)}
-        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label=${`第 ${i + 1} 格，${s.pre} 後面 ${s.ans.length} 個字母`}
+        autocomplete="off" autocapitalize="off" autocorrect=${false} spellcheck=${false} aria-label=${`第 ${i + 1} 格，${s.pre} 後面 ${s.ans.length} 個字母`}
         onInput=${e => { const v = e.target.value; setVals(o => ({ ...o, [i]: v })); if (v.length >= s.ans.length && refs.current[i + 1]) refs.current[i + 1].focus(); }}
         onKeyDown=${e => { if (e.key === 'Enter') { e.preventDefault(); (refs.current[i + 1] || e.target).focus(); } }}/>${done && !right(i) && html`<span class="fix">${s.ans}</span>`}</span>`;
     })}</div>
     <div style="margin-top:14px">
       ${!done ? html`<button class="btn primary block" onClick=${check}>交卷</button>`
         : html`<div class="stack"><p class="center">${correct >= 9 ? '幾乎無懈可擊。' : correct >= 7 ? '還行，但 C2 要全對。' : '這篇把你砍得不輕。'}</p>
-          <button class="btn primary block" onClick=${() => end({ score: correct, xp: correct * 6, good: correct >= 8, lines: `${p.title} · 用時 ${Math.round((TOTAL - left) / 1000)} 秒`,
+          <button class="btn primary block" onClick=${() => end({ score: correct, xp: correct * 6, good: correct >= 8, lines: `${p.title} · 用時 ${Math.round((TOTAL - clock.left()) / 1000)} 秒`,
             review: gaps.map((s, i) => ({ s, i })).filter(({ i }) => !right(i)).map(({ s, i }) => ({ a: s.word, b: `你寫：${s.pre}${vals[i] || '＿'}`, say: s.word })) })}>結算</button></div>`}
     </div>
   </div>`;
@@ -466,32 +540,37 @@ function Build({ g, end }) {
 
 /* ---------------- 語感閃電 · Blitz ---------------- */
 function Blitz({ g, end }) {
-  const PER = 8000, LIVES = 3;
+  const BASE = 8000, LIVES = 3;
   const [q, setQ] = useState(null);
   const [lives, setLives] = useState(LIVES);
   const [score, setScore] = useState(0);
   const [wait, setWait] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
-  const st = useRef({ pool: null, n: 0, score: 0, lives: LIVES, review: [], over: false, c: null });
-  const [left, clock] = useClock(PER, () => miss(true));
+  const st = useRef({ pool: null, n: 0, score: 0, lives: LIVES, review: [], over: false, c: null, per: BASE, busy: false });
+  const [, clock] = useClock(BASE, () => miss(true));
+  const refill = c => shuffle([...c.sItems, ...c.gItems.filter(x => x.t === 'mc')]);
   function nextQ() {
     const s = st.current;
-    if (!s.pool.length) s.pool = shuffle([...s.c.sItems, ...s.c.gItems.filter(x => x.t === 'mc')]);
-    s.n++; setTimeUp(false); setWait(false);
-    setQ(contentQ(s.pool.pop(), s.c)); clock.reset(PER);
+    if (!s.pool.length) s.pool = refill(s.c);
+    const nq = contentQ(s.pool.pop(), s.c);
+    s.n++; s.per = BASE + readMs(nq); s.busy = false;
+    setTimeUp(false); setWait(false); setQ(nq); clock.reset(s.per);
   }
-  useEffect(() => { data.loadContent().then(c => { st.current.c = c; st.current.pool = shuffle([...c.sItems, ...c.gItems.filter(x => x.t === 'mc')]); nextQ(); }); }, []);
+  useEffect(() => { data.loadContent().then(c => { st.current.c = c; st.current.pool = refill(c); nextQ(); }); }, []);
+  // A timeout and a tap can land in the same instant: whichever comes first counts, once.
   function miss(timeout) {
-    const s = st.current; if (s.over) return;
-    clock.stop();
+    const s = st.current; if (s.over || s.busy) return;
+    s.busy = true; clock.stop();
     if (timeout) { setTimeUp(true); sfx('bad'); buzz([20, 30, 20]); }
     s.lives--; setLives(s.lives); s.review.push(q ? q.back : null);
     setWait(true);
   }
   function onDone(ok) {
-    const s = st.current;
-    if (ok) { clock.stop(); s.score++; setScore(s.score); if (s.score % 5 === 0) { sfx('combo'); popText(`${s.score}`); } setTimeout(nextQ, 380); }
-    else miss(false);
+    const s = st.current; if (s.over || s.busy) return;
+    if (!ok) { miss(false); return; }
+    s.busy = true; clock.stop(); s.score++; setScore(s.score);
+    if (s.score % 5 === 0) { sfx('combo'); popText(`${s.score}`); }
+    setTimeout(nextQ, 420);
   }
   function cont() {
     const s = st.current;
@@ -501,10 +580,9 @@ function Blitz({ g, end }) {
   if (!q) return html`<${Loading} label="充電中"/>`;
   return html`<div>
     <${Bar} g=${g}><${Lives} n=${lives} max=${LIVES}/><b class="score">${score}</b></${Bar}>
-    <${TimeBar} left=${wait ? 0 : left} total=${PER}/>
+    <div class="trow"><${TimeBar} clock=${clock} total=${st.current.per} zero=${wait}/><span class="secs mute">${Math.round(st.current.per / 1000)}s</span></div>
     <${MCQ} key=${st.current.n} q=${q} onDone=${onDone} timeUp=${timeUp} explain=${true}/>
     ${wait && html`<div style="margin-top:12px">${timeUp && html`<p class="center" style="color:var(--bad);font-weight:800;margin-bottom:8px">時間到</p>`}
-      ${timeUp && q.explain && html`<div class="explain" style="margin-bottom:12px">${q.explain}</div>`}
       <button class="btn primary block" onClick=${cont}>${lives > 0 ? '繼續' : '結算'}</button></div>`}
   </div>`;
 }
@@ -527,18 +605,17 @@ function Dictation({ g, end }) {
       setWords(ws.slice(0, N));
     })();
   }, []);
+  // iPhone only opens the keyboard for focus() called inside the tap itself, so the tap handlers
+  // focus the field directly; the effect covers desktop and Android after a re-render.
+  const focusNow = () => { const el = inp.current; if (el) try { el.focus({ preventScroll: true }); } catch { el.focus(); } };
   useEffect(() => { if (started && !res) inp.current?.focus(); }, [started, i, res]);
   if (!canSpeak()) return html`<div class="done stack"><${Bar} g=${g}/><p>這個瀏覽器沒有語音功能，聽寫玩不了。換 Chrome 或 Safari 試試。</p></div>`;
   if (!words) return html`<${Loading} label="清喉嚨"/>`;
   const w = words[i];
-  if (!started) return html`<div><${Bar} g=${g}/><div class="done stack">
-    <${Mascot} mood="idle" size=${110}/>
-    <h2>${N} 個字，只聽不看</h2>
-    <p class="mute">完全拼對 10 分，看中文提示只拿 5 分，差一個字母 4 分。可以重播、也可以放慢。</p>
-    <button class="btn primary block" onClick=${() => { setStarted(true); speak(w.w); }}>開始（打開聲音）</button>
-  </div></div>`;
+  function start() { setStarted(true); speak(w.w); focusNow(); }
   function submit(e) {
     e.preventDefault();
+    if (!started) return;
     if (res) { next(); return; }
     const v = norm(val), t = w.w;
     const pts = v === t ? (hint ? 5 : 10) : lev(v, t) <= 1 && v.length > 2 ? (hint ? 2 : 4) : 0;
@@ -549,21 +626,29 @@ function Dictation({ g, end }) {
   function next() {
     if (i + 1 >= N) { const s = st.current; end({ score: s.score, xp: s.score / 2, good: s.score >= 70, lines: `${N} 個字`, review: s.review, missed: s.missed }); return; }
     setI(i + 1); setVal(''); setRes(null); setHint(false);
-    speak(words[i + 1].w);
+    speak(words[i + 1].w); focusNow();
   }
+  // The field stays mounted (hidden before the start) so the start tap can focus it.
   return html`<form onSubmit=${submit}>
-    <${Bar} g=${g}><span class="mute small">${i + 1}/${N}</span><b class="score">${st.current.score}</b></${Bar}>
-    <div class="qcard center stack">
-      <div class="row" style="justify-content:center;gap:14px">
-        <button type="button" class="btn" onClick=${() => speak(w.w)}><${Icon} n="speak"/> 重播</button>
-        <button type="button" class="btn" onClick=${() => speak(w.w, 0.55)}>慢速</button>
-      </div>
-      ${hint || res ? html`<p class="zh" style="font-size:16px">${data.shortZh(w)}</p>` : html`<button type="button" class="btn sm ghost" onClick=${() => setHint(true)}>看中文提示（分數減半）</button>`}
-    </div>
-    <input ref=${inp} class=${'typein' + (res ? (res.pts >= 5 ? ' right' : ' wrong') : '')} style="margin-top:14px" type="text" value=${val} readOnly=${!!res}
-      onInput=${e => setVal(e.target.value)} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="聽到什麼就拼什麼" aria-label="拼字"/>
-    ${res && html`<div class="explain" style="margin-top:12px"><b class=${res.pts >= 5 ? 'ok' : 'no'}>+${res.pts}</b> — <b class="serif" style="font-size:19px">${w.w}</b> ${w.ipa && html`<span class="mute">/${w.ipa}/</span>`}</div>`}
-    <button class="btn primary block" style="margin-top:12px" type="submit">${res ? (i + 1 >= N ? '結算' : '下一個') : '確認'}</button>
+    <${Bar} g=${g}>${started && html`<span class="mute small">${i + 1}/${N}</span><b class="score">${st.current.score}</b>`}</${Bar}>
+    ${!started ? html`<div class="done stack" style="padding-top:8px">
+        <${Mascot} mood="idle" size=${110}/>
+        <h2>${N} 個字，只聽不看</h2>
+        <p class="mute">完全拼對 10 分，看中文提示只拿 5 分，差一個字母 4 分。可以重播、也可以放慢。打完按鍵盤的「前往」就送出，再按一次換下一個。</p>
+        <button type="button" class="btn primary block" onClick=${start}>開始（打開聲音）</button>
+      </div>`
+      : html`<div class="qcard center stack">
+        <div class="row" style="justify-content:center;gap:14px">
+          <button type="button" class="btn" onClick=${() => speak(w.w)}><${Icon} n="speak"/> 重播</button>
+          <button type="button" class="btn" onClick=${() => speak(w.w, 0.55)}>慢速</button>
+        </div>
+        ${hint || res ? html`<p class="zh" style="font-size:16px">${data.shortZh(w)}</p>` : html`<button type="button" class="btn sm ghost" onClick=${() => setHint(true)}>看中文提示（分數減半）</button>`}
+      </div>`}
+    <input ref=${inp} class=${'typein' + (started ? '' : ' parked') + (res ? (res.pts >= 5 ? ' right' : ' wrong') : '')} style="margin-top:14px" type="text" value=${val}
+      onInput=${e => { if (res) e.target.value = val; else setVal(e.target.value); }} enterkeyhint=${res ? 'next' : 'go'} tabindex=${started ? 0 : -1} aria-hidden=${started ? null : 'true'}
+      autocomplete="off" autocapitalize="off" autocorrect=${false} spellcheck=${false} placeholder="聽到什麼就拼什麼" aria-label="拼字"/>
+    ${started && res && html`<div class="explain" style="margin-top:12px"><b class=${res.pts >= 5 ? 'ok' : 'no'}>+${res.pts}</b> — <b class="serif" style="font-size:19px">${w.w}</b> ${w.ipa && html`<span class="mute">/${w.ipa}/</span>`}</div>`}
+    ${started && html`<button class="btn primary block" style="margin-top:12px" type="submit">${res ? (i + 1 >= N ? '結算' : '下一個') : '確認'}</button>`}
   </form>`;
 }
 
@@ -578,43 +663,50 @@ async function randomQuestion() {
 }
 function Survival({ g, end }) {
   const [q, setQ] = useState(null);
+  const [qn, setQn] = useState(0); // changes with the question only: the MCQ's key
   const [n, setN] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   const [dead, setDead] = useState(false);
-  const st = useRef({ n: 0, over: false });
+  const st = useRef({ n: 0, over: false, busy: false, per: 13000 });
   const nextP = useRef(null);
-  const per = k => Math.max(5000, 13000 - k * 350);
-  const [left, clock] = useClock(per(0), () => die(true));
+  const per = (k, q) => Math.max(5000, 13000 - k * 350) + readMs(q);
+  const [, clock] = useClock(13000, () => die(true));
+  const prefetch = () => setTimeout(() => { if (!st.current.over && !nextP.current) nextP.current = randomQuestion(); }, 80);
+  const take = async () => {
+    const p = nextP.current || randomQuestion(); nextP.current = null;
+    try { return await p; } catch { return randomQuestion(); }
+  };
+  function show(nq, k) { st.current.per = per(k, nq); st.current.busy = false; setQ(nq); setQn(x => x + 1); clock.reset(st.current.per); prefetch(); }
   useEffect(() => {
     (async () => {
       await Promise.all([data.loadWords(), data.loadPhrases(), data.loadContent()]);
-      setQ(await randomQuestion()); nextP.current = randomQuestion(); clock.reset(per(0));
+      show(await randomQuestion(), 0);
     })();
   }, []);
   function die(timeout) {
-    if (st.current.over) return;
-    st.current.over = true; clock.stop();
+    const s = st.current;
+    if (s.over || s.busy) return;
+    s.over = true; clock.stop();
     if (timeout) { setTimeUp(true); sfx('bad'); }
     buzz([60, 40, 120]); setDead(true);
   }
   async function onDone(ok) {
+    const s = st.current;
+    if (s.over || s.busy) return;
     if (!ok) { die(false); return; }
-    clock.stop();
-    const k = ++st.current.n; setN(k);
+    s.busy = true; clock.stop();
+    const k = ++s.n; setN(k);
     if (k % 10 === 0) { sfx('combo'); popText(`${k}`); }
-    await new Promise(r => setTimeout(r, 300));
-    const nq = await nextP.current; nextP.current = randomQuestion();
-    setQ(nq); clock.reset(per(k));
+    await sleep(420);
+    show(await take(), k);
   }
   if (!q) return html`<${Loading} label="死神正在靠近"/>`;
-  const k = st.current.n;
   return html`<div>
-    <${Bar} g=${g}><span class="mute small">${Math.round(per(k) / 1000)} 秒/題</span><b class="score">${n}</b></${Bar}>
-    <${TimeBar} left=${dead ? 0 : left} total=${per(k)}/>
-    <${MCQ} key=${k} q=${q} onDone=${onDone} timeUp=${timeUp} explain=${true}/>
+    <${Bar} g=${g}><span class="mute small">${Math.round(st.current.per / 1000)} 秒/題</span><b class="score">${n}</b></${Bar}>
+    <${TimeBar} clock=${clock} total=${st.current.per} zero=${dead}/>
+    <${MCQ} key=${qn} q=${q} onDone=${onDone} timeUp=${timeUp} explain=${true}/>
     ${dead && html`<div style="margin-top:12px" class="stack">
       <p class="center" style="color:var(--bad);font-weight:800">${timeUp ? '太慢了。' : '錯一題，就結束。'}</p>
-      ${timeUp && q.explain && html`<div class="explain">${q.explain}</div>`}
       <button class="btn primary block" onClick=${() => end({ score: n, xp: n * 6, good: n >= 20, lines: n >= 30 ? '這個程度可以去考了。' : `撐過 ${n} 題`, missed: q.id[0] === 'w' || q.id[0] === 'p' ? [q.id] : [], review: [q.back] })}>結算</button>
     </div>`}
   </div>`;
@@ -634,15 +726,16 @@ function BossArt({ hit, hp }) {
   </svg>`;
 }
 function Boss({ g, end }) {
-  const PER = 10000, LIVES = 3;
+  const BASE = 10000, LIVES = 3;
   const [setup, setSetup] = useState(null);
   const [q, setQ] = useState(null);
   const [hp, setHp] = useState(1);
   const [lives, setLives] = useState(LIVES);
   const [hit, setHit] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
-  const st = useRef({ n: 0, hp: 0, max: 0, lives: LIVES, order: [], review: [], over: false, ids: [] });
-  const [left, clock] = useClock(PER, () => hurt(true));
+  const [wait, setWait] = useState(false);
+  const st = useRef({ n: 0, hp: 0, max: 0, lives: LIVES, order: [], review: [], over: false, ids: [], per: BASE, busy: false });
+  const [, clock] = useClock(BASE, () => hurt(true));
   useEffect(() => {
     (async () => {
       const S = store.state();
@@ -664,49 +757,60 @@ function Boss({ g, end }) {
   }, []);
   async function nextQ() {
     const s = st.current;
-    if (!s.order.length) s.order = shuffle(s.ids.slice());
+    if (s.loading || s.over) return; // a double tap on 繼續 must not skip a question
+    s.loading = true;
     let nq = null;
-    while (!nq && s.order.length) nq = await questionFor(s.order.pop());
-    s.n++; setTimeUp(false); setQ(nq); clock.reset(PER);
+    // Skip cards whose content is gone; refill the deck once if a whole pass found nothing.
+    for (let pass = 0; !nq && pass < 2; pass++) {
+      if (!s.order.length) s.order = shuffle(s.ids.slice());
+      while (!nq && s.order.length) nq = await questionFor(s.order.pop()).catch(() => null);
+    }
+    s.loading = false;
+    if (!nq) { finish(false); return; }
+    s.n++; s.per = BASE + readMs(nq); s.busy = false;
+    setTimeUp(false); setWait(false); setQ(nq); clock.reset(s.per);
   }
   function finish(win) {
     const s = st.current; if (s.over) return; s.over = true; clock.stop();
     const dealt = s.max - Math.max(0, s.hp);
     const score = win ? 100 + s.lives * 50 : Math.round(dealt / s.max * 100);
     setTimeout(() => end({ score, xp: win ? 80 : 20, good: win, verdict: win ? '魔王倒下了。但它明天會換張臉回來。' : '你被自己忘掉的字打敗了。',
-      lines: win ? `剩 ${s.lives} 條命` : `打掉 ${Math.round(dealt / s.max * 100)}% 血量`, review: s.review }), 700);
+      lines: win ? `剩 ${s.lives} 條命` : `打掉 ${Math.round(dealt / s.max * 100)}% 血量`, review: s.review }), 900);
   }
+  // A wrong answer or a timeout costs a life; the player reads the answer and explanation, then taps 繼續.
   function hurt(timeout) {
-    const s = st.current; if (s.over) return;
-    clock.stop();
+    const s = st.current; if (s.over || s.busy) return;
+    s.busy = true; clock.stop();
     if (timeout) { setTimeUp(true); sfx('bad'); }
     buzz([40, 30, 60]);
     s.lives--; setLives(s.lives);
     if (q) s.review.push(q.back);
-    if (s.lives <= 0) finish(false); else setTimeout(nextQ, 1400);
+    if (s.lives <= 0) finish(false); else setWait(true);
   }
   function onDone(ok, ms) {
+    const s = st.current; if (s.over || s.busy) return;
     if (!ok) { hurt(false); return; }
-    const s = st.current;
-    clock.stop();
+    s.busy = true; clock.stop();
     const crit = ms < 3500;
     s.hp -= crit ? 2 : 1; setHp(Math.max(0, s.hp) / s.max);
     setHit(true); setTimeout(() => setHit(false), 350);
     sfx(crit ? 'combo' : 'slash'); popText(crit ? '爆擊！' : '斬！');
-    if (s.hp <= 0) finish(true); else setTimeout(nextQ, 450);
+    if (s.hp <= 0) finish(true); else setTimeout(nextQ, 480);
   }
   if (!setup) return html`<${Loading} label="召喚魔王"/>`;
   if (!q) return html`<div><${Bar} g=${g}/><div class="done stack">
     <${BossArt} hp=${1}/>
     <h2>遺忘魔王</h2>
-    <p class="mute">${setup.rookie ? '你還沒有忘過幾張卡。這隻魔王用 C2 字表的怪字拼成，先拿它練手。' : `它由你忘最多次的 ${setup.ids.length} 張卡組成。快答（3.5 秒內）是爆擊，答錯或超過 10 秒會被反咬。`}</p>
+    <p class="mute">${setup.rookie ? '你還沒有忘過幾張卡。這隻魔王用 C2 字表的怪字拼成，先拿它練手。' : `它由你忘最多次的 ${setup.ids.length} 張卡組成。`}快答（3.5 秒內）是爆擊，答錯或超過 10 秒（長題多給）會被反咬。</p>
     <button class="btn primary block" onClick=${nextQ}><${Icon} n="sword"/> 開戰</button>
   </div></div>`;
   return html`<div>
     <${Bar} g=${g}><${Lives} n=${lives} max=${LIVES}/></${Bar}>
     <${BossArt} hit=${hit} hp=${hp}/>
     <div class="bossbar" style="margin:8px 0 6px" aria-label=${`魔王血量 ${Math.round(hp * 100)}%`}><i style=${`width:${hp * 100}%`}></i></div>
-    <${TimeBar} left=${left} total=${PER}/>
+    <${TimeBar} clock=${clock} total=${st.current.per} zero=${wait}/>
     <${MCQ} key=${st.current.n} q=${q} onDone=${onDone} timeUp=${timeUp} explain=${true}/>
+    ${wait && html`<div style="margin-top:12px">${timeUp && html`<p class="center" style="color:var(--bad);font-weight:800;margin-bottom:8px">時間到，被反咬一口</p>`}
+      <button class="btn primary block" onClick=${nextQ}>繼續</button></div>`}
   </div>`;
 }

@@ -40,7 +40,8 @@ body {
   background-attachment: fixed;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; }
+.opt, .mtile, .chunk, .keys button, .gcard, .btn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :where(svg[aria-hidden="true"]:not([width])) { width: 20px; height: 20px; flex: none; }
 .chip svg { width: 14px; height: 14px; }
 :focus-visible { outline: 2px solid var(--blood); outline-offset: 2px; }
@@ -204,11 +205,24 @@ textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 1
 .qtext { font: 500 20px/1.45 var(--serif); }
 .qtext .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--c); margin: 0 2px; }
 .opts { display: grid; gap: 10px; margin-top: 16px; }
-.opt { text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card2); font-size: 16px; min-height: 54px; display: flex; gap: 12px; align-items: center; transition: border-color .15s, background .15s; }
-.opt b { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--card); font-size: 13px; color: var(--mute); }
-.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, var(--card2)); }
-.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--card2)); animation: shake .35s; }
-.opt.dim { opacity: .5; }
+.opt { text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card2); font-size: 16px; min-height: 54px; display: flex; gap: 12px; align-items: center; transition: border-color .12s, background-color .12s, opacity .15s, transform .1s; }
+.opt:active { transform: scale(.98); }
+.opts.locked .opt { pointer-events: none; }
+.opt b { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--card); font-size: 13px; color: var(--mute); transition: background-color .12s, color .12s; }
+.opt b.mk { border-radius: 50%; }
+.opt b.mk svg { width: 16px; height: 16px; stroke-width: 3; }
+/* Right is filled green with a tick, the wrong pick red with a cross; the rest fade back. */
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, var(--card2)); }
+.opt.right b { background: var(--ok); color: var(--bg); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 22%, var(--card2)); animation: nudge .3s ease-out; }
+.opt.wrong b { background: var(--bad); color: #fff; }
+.opt.got { animation: got .32s ease-out; }
+.opt.dim { opacity: .38; }
+@keyframes got { 45% { transform: scale(1.03); } }
+@keyframes nudge { 30% { transform: translateX(-4px); } 65% { transform: translateX(3px); } }
+.qin { animation: qin .18s ease-out; }
+@keyframes qin { from { opacity: 0; transform: translateY(6px); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: 0; }
 @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 .errsent { font: 500 20px/2.1 var(--serif); }
 .errseg { border: 0; background: none; padding: 0 2px; font: inherit; color: inherit; border-bottom: 2.5px solid var(--c); position: relative; }
@@ -221,6 +235,8 @@ textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 1
 /* typing */
 .typein { font: 600 22px var(--serif); text-align: center; letter-spacing: .02em; }
 .typein.right { border-color: var(--ok); } .typein.wrong { border-color: var(--bad); }
+/* Parked before Dictation starts: still focusable, so the start tap can open the iPhone keyboard. */
+.typein.parked { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 
 /* summary */
 .done { text-align: center; padding-top: 24px; }
@@ -243,6 +259,19 @@ textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 1
 .lives .gone { opacity: .2; }
 .timer { height: 10px; border-radius: 9px; background: var(--card2); overflow: hidden; margin-bottom: 14px; }
 .timer i { display: block; height: 100%; background: linear-gradient(90deg, var(--blood), var(--s)); transition: width .25s linear; }
+.timer i.fx { width: 100%; transition: none; transform-origin: left center; will-change: transform; }
+.timer i.fx.low { background: var(--bad); animation: low .5s ease-in-out infinite alternate; }
+@keyframes low { to { opacity: .45; } }
+.trow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.trow .timer { flex: 1; margin: 0; }
+.secs { min-width: 36px; text-align: right; font: 800 15px/1 var(--sans); font-variant-numeric: tabular-nums; transition: color .15s; }
+.secs.gain { color: var(--ok); } .secs.hurt { color: var(--bad); animation: nudge .3s ease-out; }
+.rel { position: relative; }
+.stamp { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; align-items: baseline; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 800 15px/1.2 var(--sans); pointer-events: none; animation: stamp .22s cubic-bezier(.2,.9,.3,1.4); box-shadow: 0 6px 18px -8px rgba(0,0,0,.6); }
+.stamp small { font-size: 12px; font-weight: 700; opacity: .85; }
+.stamp.ok { background: var(--ok); color: var(--bg); }
+.stamp.no { background: var(--bad); color: #fff; }
+@keyframes stamp { from { opacity: 0; transform: scale(.6) rotate(-6deg); } }
 .matchgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mtile { min-height: 72px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); padding: 10px; font-size: 15px; font-weight: 600; line-height: 1.3; transition: transform .15s, opacity .3s; }
 .mtile.en { font: 700 17px var(--serif); }
@@ -368,4 +397,8 @@ textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 1
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qin, .opt.got, .opt.wrong, .stamp, .secs.hurt, .timer i.fx.low, .mtile.bad, .boss.hit { animation: none; }
 }

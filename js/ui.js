@@ -141,3 +141,6 @@ export function useTick(ms) {
   const [, set] = useState(0);
   useEffect(() => { const t = setInterval(() => set(x => x + 1), ms); return () => clearInterval(t); }, [ms]);
 }
+
+// iOS Safari ignores :active (the pressed look of buttons and options) unless some touchstart listener exists.
+try { document.addEventListener('touchstart', () => {}, { passive: true }); } catch { /* no DOM */ }
