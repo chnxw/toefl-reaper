@@ -167,17 +167,38 @@ export function makeCTest(text, blanks = 10) {
 }
 
 /* ---------------- distractors ---------------- */
+// Games ask for distractors on every question; scanning 10k words each time stuttered on phones.
+// Built once: words with a definition, grouped by part of speech and sorted by log-frequency.
+const lf = x => Math.log(x.frq + 10);
+let choiceIdx = null;
+function choiceIndex(list) {
+  if (choiceIdx && choiceIdx.list === list) return choiceIdx;
+  const all = list.filter(x => x.en.length), byPos = new Map();
+  for (const x of all) {
+    const p = posOf(x).slice(0, 1);
+    if (!byPos.has(p)) byPos.set(p, []);
+    byPos.get(p).push(x);
+  }
+  for (const g of byPos.values()) { g.sort((a, b) => lf(a) - lf(b)); g.keys = g.map(lf); }
+  return (choiceIdx = { list, all, byPos });
+}
+const lowerBound = (a, v) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < v) lo = m + 1; else hi = m; } return lo; };
+/** Distractors of the same part of speech and a similar frequency (log-distance < 0.8). */
 export async function wordChoices(target, n = 3) {
   const { list } = await loadWords();
-  const pos = posOf(target).slice(0, 1);
-  const near = list.filter(x => x !== target && posOf(x).slice(0, 1) === pos && Math.abs(Math.log(x.frq + 10) - Math.log(target.frq + 10)) < 0.8 && x.en.length);
-  return sample(near.length >= n * 3 ? near : list.filter(x => x !== target && x.en.length), n);
+  const { all, byPos } = choiceIndex(list);
+  const g = byPos.get(posOf(target).slice(0, 1)) || [];
+  const t = lf(target);
+  const near = g.slice(lowerBound(g.keys || [], t - 0.8), lowerBound(g.keys || [], t + 0.8)).filter(x => x !== target);
+  return sample(near.length >= n * 3 ? near : all.filter(x => x !== target), n);
 }
+let deckPool = { key: '', list: null, xs: [] };
 export async function randomWords(n, filter) {
   const { list } = await loadWords();
-  const S = store.state();
-  const xs = list.filter(x => x.en.length && (filter ? filter(x) : inDecks(x, S.settings.decks)));
-  return sample(xs, n);
+  if (filter) return sample(list.filter(x => x.en.length && filter(x)), n);
+  const decks = store.state().settings.decks, key = JSON.stringify(decks);
+  if (deckPool.key !== key || deckPool.list !== list) deckPool = { key, list, xs: list.filter(x => x.en.length && inDecks(x, decks)) };
+  return sample(deckPool.xs, n);
 }
 export async function knownishWords(n) {
   // Words the learner has met, for games; falls back to their decks.

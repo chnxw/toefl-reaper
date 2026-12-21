@@ -138,7 +138,7 @@ function CTestPart({ onDone }) {
       const i = ++gi;
       return html`<span class="gap">${s.pre}<input ref=${el => { refs.current[i] = el; }} value=${vals[i] || ''}
         style=${`width:${s.ans.length * 0.62 + 0.7}em`} maxLength=${s.ans.length + 2} placeholder=${'_'.repeat(s.ans.length)}
-        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label=${`第 ${i + 1} 格，${s.pre} 後面 ${s.ans.length} 個字母`}
+        autocomplete="off" autocapitalize="off" autocorrect=${false} spellcheck=${false} aria-label=${`第 ${i + 1} 格，${s.pre} 後面 ${s.ans.length} 個字母`}
         onInput=${e => { const v = e.target.value; setVals(o => ({ ...o, [i]: v })); if (v.length >= s.ans.length && refs.current[i + 1]) refs.current[i + 1].focus(); }}
         onKeyDown=${e => { if (e.key === 'Enter') { e.preventDefault(); (refs.current[i + 1] || e.target).focus(); } }}/></span>`;
     })}</div>

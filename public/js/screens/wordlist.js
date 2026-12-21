@@ -169,7 +169,7 @@ export function WordList({ mod = 'w' }) {
     <div class="aztools">
       <input type="search" enterkeyhint="go" placeholder=${isW ? '打字首直接跳過去，例如 obf' : '打字首直接跳過去，例如 by'} value=${q}
         onInput=${e => onQuery(e.target.value)} onKeyDown=${e => e.key === 'Enter' && e.target.blur()} aria-label="跳到字首"
-        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+        autocomplete="off" autocapitalize="off" autocorrect=${false} spellcheck=${false}/>
       ${q.trim() && !latin && html`<p class="small mute">這裡只按英文字母跳。要用中文找，請用 <button class="linkbtn" onClick=${() => go({ s: 'browse', mod })}>查詢</button>。</p>`}
       <div class="chips" role="group" aria-label="等級">${LEVELS[mod].map(([k, t]) => html`<button class=${'chip' + (lv === k ? ' on' : '')} aria-pressed=${lv === k} onClick=${() => setLv(k)}>${t} <small>${(lvCounts[k] || 0).toLocaleString()}</small></button>`)}</div>
       <div class="chips" role="group" aria-label="學習狀態">${STATUS.map(([k, t]) => html`<button class=${'chip' + (st === k ? ' on' : '')} aria-pressed=${st === k} onClick=${() => setSt(k)}>${k && html`<i class=${'dot s-' + k}></i>`}${t} <small>${(stCounts[k] || 0).toLocaleString()}</small></button>`)}</div>

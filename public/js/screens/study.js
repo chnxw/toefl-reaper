@@ -143,7 +143,7 @@ export function Detail({ id, x, compact }) {
     ${x.zh && html`<div class="zh">${x.zh}</div>`}
     ${isW ? html`<ul class="defs">${x.en.map(([pos, d]) => html`<li><i>${pos}</i>${d}</li>`)}</ul>`
       : html`<ul class="defs"><li>${x.en}</li></ul>`}
-    ${x.ex && x.ex.length > 0 && html`<div class="ex">${x.ex.map(e => html`<p><${Hl} text=${e} forms=${forms}/> <button class="spk" style="width:30px;height:30px;vertical-align:middle" aria-label="朗讀例句" onClick=${ev => { ev.stopPropagation(); speak(e, 0.9); }}><${Icon} n="speak"/></button></p>`)}</div>`}
+    ${x.ex && x.ex.length > 0 && html`<div class="ex">${x.ex.map(e => html`<p><${Hl} text=${e} forms=${forms}/> <button type="button" class="spk" style="width:30px;height:30px;vertical-align:middle" aria-label="朗讀例句" onClick=${ev => { ev.stopPropagation(); speak(e, 0.9); }}><${Icon} n="speak"/></button></p>`)}</div>`}
     <div class="syn">
       ${isW && x.lv && html`<span class="tag">${x.lv}</span>`}
       ${isW && data.wordTag(x) && data.wordTag(x) !== x.lv && html`<span class="tag">${data.wordTag(x)}</span>`}
@@ -156,7 +156,7 @@ export function Detail({ id, x, compact }) {
 }
 
 export function Speaker({ text, rate }) {
-  return html`<button class="spk" aria-label="朗讀" onClick=${e => { e.stopPropagation(); speak(text, rate); }}><${Icon} n="speak"/></button>`;
+  return html`<button type="button" class="spk" aria-label="朗讀" onClick=${e => { e.stopPropagation(); speak(text, rate); }}><${Icon} n="speak"/></button>`;
 }
 
 function Flash({ id, x, onRate, onKill }) {
@@ -265,7 +265,7 @@ function Produce({ id, x, cloze, card, onRate }) {
       <p class="mute small" style="margin-top:6px">${isW ? (x.en[0] || [])[1] : x.en}</p>
       <p class="qtext" style="margin-top:12px">${cloze[0]}<span class="hl">${res ? target : `${target[0]}${'_'.repeat(Math.max(1, hintLen - 1))}`}</span>${cloze[2]}</p>
     </div>
-    <input ref=${inp} class=${'typein' + (res ? (res.ok ? ' right' : ' wrong') : '')} type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+    <input ref=${inp} class=${'typein' + (res ? (res.ok ? ' right' : ' wrong') : '')} type="text" autocomplete="off" autocapitalize="off" autocorrect=${false} spellcheck=${false}
       placeholder="輸入完整單字" value=${val} onInput=${e => setVal(e.target.value)} readOnly=${!!res} aria-label="答案"/>
     ${!res ? html`<button class="btn primary block" type="submit">確認</button>` : html`
       <div class="explain" style=${`--c:${res.ok ? 'var(--ok)' : 'var(--bad)'}`}>
